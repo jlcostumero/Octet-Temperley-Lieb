@@ -1,0 +1,70 @@
+Multi-License Notice — jlcostumero/Octet-Temperley-Lieb (Release v1.0.0)
+
+This release dual-licenses its contents. You may choose either license for the
+component you use, as indicated below.
+
+========================================================================
+1. TEXT, DATA, AND FIGURES — Creative Commons Attribution 4.0 (CC-BY-4.0)
+========================================================================
+
+The following files are licensed under CC-BY-4.0:
+
+  - paper_op2026_08.pdf
+  - paper_op2026_08.tex
+  - references.bib
+  - metrics_macros.tex
+  - summary_metrics.json
+  - manifest.json
+  - fig1_modelA_relays_1d.pdf
+  - fig2_modelA_phase_map_2d.pdf
+  - fig3_modelB_irreducible_acsv.pdf
+  - fig4_complex_zeros_t_plane.pdf
+  - tables/table_exact_sequences.tex
+  - tables/table_acsv_benchmarks.tex
+  - data/            (all JSON/CSV outputs, remapped from salidas/)
+
+You are free to share and adapt these materials for any purpose, even
+commercially, provided you give appropriate credit, link to the license, and
+indicate if changes were made. Full text: https://creativecommons.org/licenses/by/4.0/
+
+========================================================================
+2. CODE — MIT License
+========================================================================
+
+The following files are licensed under the MIT License:
+
+  - scripts/             (all Python reproduction scripts)
+  - tests/               (unit tests)
+  - audit/independent_recheck.py
+  - core/recurrence_engine.py
+  - core/oeis_checker.py
+  - build_release.py
+
+MIT License
+
+Copyright (c) 2026 José Luis Costumero Burgos
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+========================================================================
+3. ATTRIBUTION / PARENT STUDY
+========================================================================
+
+Derived from OP-2026-01, DOI 10.5281/zenodo.25465861.
+Author: José Luis Costumero Burgos, ORCID 0009-0009-6913-6954.

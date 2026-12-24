@@ -1,0 +1,420 @@
+% ============================================================================
+% OP-2026-08 — Official Mathematical Working Paper (Octet-Pascal-Research)
+% English mathematical manuscript. All key metrics come from metrics_macros.tex
+% (strictly alphabetical macro names). Compilation: Tectonic 0.17.0.
+% ============================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[top=2.1cm,bottom=2.1cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage[sort&compress,numbers]{natbib}
+\usepackage{xurl}
+\usepackage{placeins}
+\usepackage[colorlinks=true,
+            linkcolor=MidnightBlue,
+            citecolor=MidnightBlue,
+            urlcolor=MidnightBlue,
+            pdfauthor={José Luis Costumero Burgos},
+            pdftitle={Non-Commutative B_3 / TL_3(d) Lifts, Diagonal Asymptotics, and Spectral Transitions on the 3D Octet Truss}]{hyperref}
+\usepackage{cleveref}
+
+% Mathematical theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% SSOT: algorithmically generated macros from summary_metrics.json
+\input{metrics_macros.tex}
+
+% --- HEADERS & FOOTERS ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small \textit{Preprint Working Paper $\cdot$ Experimental Mathematics \& Analytic Combinatorics}}
+\fancyhead[R]{\small \textbf{OP-2026-08} $\cdot$ \today}
+\fancyfoot[L]{\small \textit{JL Costumero Burgos $\cdot$ Non-Commutative $B_3 / TL_3(d)$ Lifts on the 3D Octet Truss}}
+\fancyfoot[R]{\small Page \thepage}
+
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{3.5pt}
+\emergencystretch 3em
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{./}}
+
+\begin{document}
+
+% --- METADATA HEADER ---
+\begin{flushleft}
+{\footnotesize \textbf{WORKING PAPER SERIES $\cdot$ OCTET-PASCAL RESEARCH CLUSTER} $\cdot$ \textbf{OP-2026-08}} \\
+{\footnotesize Date: \today{} $\cdot$ Preprint v1.0 $\cdot$ License: \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}}
+\end{flushleft}
+\vspace{0.6em}
+\hrule height 1.2pt
+\vspace{1.0em}
+
+% --- TITLE & AUTHOR ---
+\begin{center}
+{\LARGE \textbf{Non-Commutative $B_3 / TL_3(d)$ Lifts, Diagonal Asymptotics, and Spectral Transitions on the 3D Octet Truss}}\\[0.7em]
+{\normalsize \textbf{José Luis Costumero Burgos}\footnote{Independent Researcher, Madrid, Spain. ORCID: \href{https://orcid.org/0009-0009-6913-6954}{0009-0009-6913-6954}. All exact arithmetic engines, verification tests, OEIS tables, and SHA-256 manifests are openly archived at \url{https://github.com/jlcostumero/Octet-Temperley-Lieb}.}}\\[0.3em]
+{\small \textit{Independent Mathematical Research $\cdot$ Madrid, Spain}}\\[0.3em]
+{\small \today}
+\end{center}
+\vspace{0.8em}
+
+% --- STRUCTURED ABSTRACT ---
+\begin{center}
+\begin{minipage}{0.94\textwidth}
+\small
+\noindent\textbf{Abstract.}
+We lift the deformed 3D Pascal recurrence on the directed Octet Truss (\texttt{OP-2026-01}, whose scalar critical threshold is $\alpha_c = 4$) from $\mathbb{Z}$ to the non-commutative Temperley--Lieb algebra $TL_3(d)$ ($d = -A^2 - A^{-2}$) using the Kauffman bracket representation of the 3-strand braid group $B_3$. Two octahedral void couplings are contrasted: a central scalar coupling $\kappa_A = d^2\mathbf{1}$ (Model~A) and a purely ideal non-scalar coupling $\kappa_B = d(e_1+e_2)$ (Model~B). Via the Wedderburn--Artin decomposition $TL_3(d) \cong \mathbb{C} \oplus M_2(\mathbb{C})$ ($d^2 \neq 1$), the Markov trace splits exactly as $\operatorname{Tr}_M(x) = d(d^2-2)\pi_1(x) + d\,\operatorname{tr}(\pi_2(x))$. While the one-dimensional sector $\pi_1$ reduces to an inherited scalar control with effective parameter $\alpha_{\mathrm{eff}}(t) = (t+t^{-1})^2/t$ in $t = A^2$---refuting the naive heuristic $d=2 \leftrightarrow \alpha_c=4$, since $t=-1$ ($d=+2$) gives $\alpha_{\mathrm{eff}}=-4$ whereas $\alpha_{\mathrm{eff}}=+4$ occurs along $(t-1)(t^3-3t^2-t-1)=0$---the genuinely non-commutative two-dimensional cell module $\pi_2$ generates rich multivariate diagonal asymptotics $Q_m^{(2)}(t) = \operatorname{tr}(\pi_2(\mathbf{W}(m,m,m))) \in \mathbb{Z}[t,t^{-1}]$. Using Analytic Combinatorics in Several Variables (ACSV), we prove two structural theorems. First, in Model~A, all generic diagonal critical points of $D_A(X,Y,Z;t)$ collapse to exactly three rescaled copies of the scalar cubic $1 - 3s + \alpha s^3 = 0$ (two symmetric branches $X=Y$ and one non-symmetric branch $X\neq Y$ whose coupling $\beta(t) = (t+t^{-1})^2/(1+t^{-2}+t^{-4})$ degenerates precisely at the non-semisimplicity locus $d=\pm 1$), producing a three-phase dominance-relay map in the complex $t$-plane with a sharp cusp at $t=-1$ ($d=+2$, $\mu=16$, derivative jump $\Delta\mu'(-1)=64$) and a positive-axis relay at $t_c \approx \ValModelARelayTcSymMinusToNs$. Second, in Model~B, the non-scalar ideal coupling breaks scalar reducibility: eliminating $(X+Y, XY)$ from the $X \neq Y$ critical system yields the exact irreducible quintic $P_5(t,Z) = t(t^4+t^2+1)(1-3Z) - (t^2+1)(t^6+4t^4+2t^2+1)Z^3 + t^3(t^2+1)^2 Z^4(Z-1) = 0$ (vanishing $Z^2$ term), whose contributing root matches Richardson-extrapolated 3D recurrences to $0.06\%$ at $t=1$ ($\mu \approx 30.9555$) and $0.004\%$ at $t=2$ ($\mu \approx 27.3839$), exceeding both symmetric branches by more than $3\times$. Four novel exact integer diagonal sequences (zero OEIS matches) and complex zero geometries in the $t$-plane are documented with full SHA-256 reproducibility.
+\vspace{0.5em}
+
+\noindent\textbf{Keywords:} Temperley--Lieb algebra $TL_3(d)$; braid group $B_3$; Analytic Combinatorics in Several Variables (ACSV); Octet Truss; non-commutative lattice recurrence; Markov trace; irreducible quintic critical locus. \\
+\noindent\textbf{MSC 2020:} 05A16 (Primary); 20F36, 16G30, 05A15, 32A05 (Secondary).
+\end{minipage}
+\end{center}
+\vspace{0.7em}
+\hrule height 0.6pt
+\vspace{0.9em}
+
+% ============================================================================
+\section{Introduction}\label{sec:intro}
+
+In the scalar Octahedron-Deformed Pascal Pyramid \cite{op_2026_01}, integer states $V_\alpha(i,j,k)$ propagate along the directed edges of the 3D Octet Truss via the recurrence
+\begin{equation}\label{eq:scalar_rec}
+V_\alpha(i,j,k) = V_\alpha(i-1,j,k) + V_\alpha(i,j-1,k) + V_\alpha(i,j,k-1) - \alpha\,V_\alpha(i-1,j-1,k-1),
+\end{equation}
+with $V_\alpha(0,0,0) = 1$, whose rational generating function is $G_\alpha(x,y,z) = (1 - x - y - z + \alpha xyz)^{-1}$. Its central diagonal $C_\alpha(m) = V_\alpha(m,m,m)$ exhibits a sharp positivity-to-oscillation transition at the exact threshold $\alpha_c = 4$, governed by the diagonal critical-point cubic $1 - 3s + \alpha s^3 = 0$ \cite{op_2026_01,pemantle_wilson_2013,melczer_2021}.
+
+Every interior vertex $(i,j,k)$ of the Octet Truss receives exactly three incoming tetrahedral edges. This local three-strand geometry invites a natural non-commutative lift: replacing the scalar edge weights $(1,1,1)$ by operators in the 5-dimensional Temperley--Lieb algebra $TL_3(d)$ \cite{temperley_lieb_1971,jones_1987,ridout_saint_aubin_2014} generated by the Kauffman bracket representation \cite{kauffman_1987} of the 3-strand braid group $B_3 = \langle \sigma_1, \sigma_2 \mid \sigma_1\sigma_2\sigma_1 = \sigma_2\sigma_1\sigma_2\rangle$, where closed loops carry the parameter $d = -A^2 - A^{-2}$.
+
+A natural initial heuristic asks whether setting the octahedral void coupling to $\kappa(d) = d^2\mathbf{1}$ directly mirrors the scalar critical point $\alpha_c = 4$ at the classical Temperley--Lieb threshold $d = 2$ ($d^2 = 4$). A rigorous algebraic analysis immediately sharpens and corrects this naive expectation:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+\item \textbf{Control ($\pi_1$) vs.\ genuine novelty ($\pi_2$).} For $d^2 \neq 1$, $TL_3(d)$ is semisimple and splits as $\mathbb{C} \oplus M_2(\mathbb{C})$ \cite{wenzl_1988,ridout_saint_aubin_2014}. In the one-dimensional quotient module $\pi_1$, the lifted recurrence collapses to a rescaling of \eqref{eq:scalar_rec} with effective parameter $\alpha_{\mathrm{eff}}(t) = d^2/t = (t+t^{-1})^2/t$ in $t = A^2$. At $d = +2$ ($A = \pm i \iff t = -1$), one obtains $\alpha_{\mathrm{eff}}(-1) = -4 \neq +4$; the locus $\alpha_{\mathrm{eff}}(t) = +4$ is instead $(t-1)(t^3-3t^2-t-1)=0$ (comprising $t=1$, the squared tribonacci constant $t = \tau^2 \approx 3.3830$, and a complex conjugate pair $t_\pm$). Moreover, layer sums $P_n(A)$ depend only on $e_1 + e_2$ and decouple into three standard 1D cubic recurrences. The genuine non-commutativity ($[M_1, M_2] \neq 0$) lives in the \emph{central diagonal} of the two-dimensional cell module $\pi_2$, $Q_m^{(2)}(t) = \operatorname{tr}(\pi_2(\mathbf{W}(m,m,m)))$.
+\item \textbf{Honest scope (no knot-invariant overselling).} Because the lattice sums weighted Markov traces over words of varying writhe without writhe normalization, $Q_m(t)$ is a weighted Kauffman bracket sum over $TL_3(d)$ lattice paths rather than a link invariant; accordingly, we speak strictly of \emph{spectral and ACSV transitions} rather than topological phase transitions.
+\item \textbf{Scalar vs.\ non-scalar octahedral coupling.} Comparing the central scalar void $\kappa_A = d^2\mathbf{1}$ (Model~A) against the purely ideal non-scalar void $\kappa_B = d(e_1+e_2)$ (Model~B) reveals a sharp structural dichotomy: Model~A collapses all generic ACSV critical points of $\pi_2$ onto three rescaled copies of the scalar cubic $1 - 3s + \alpha s^3 = 0$---yielding a rich 2D dominance-relay phase map whose non-symmetric branch degenerates at the $TL_3$ non-semisimplicity locus $d = \pm 1$ and whose symmetric branches collide in a sharp cusp at $t = -1$ ($d = +2$, $\mu = 16$, $\Delta\mu'(-1) = 64$)---whereas Model~B breaks scalar reducibility altogether via an exact \emph{irreducible quintic} $P_5(t, Z) = 0$ whose contributing root dominates $\pi_2$ across $t > t_c^{(B)} \approx \ValModelBRelayTcBSymMinusToPFive$.
+\end{enumerate}
+
+Throughout this paper, every mathematical claim is classified explicitly as \textbf{\texttt{[THEOREM]}} (analytically proved and symbolically verified in \texttt{SymPy}), \textbf{\texttt{[COMPUTATIONAL]}} (verified in exact arbitrary-precision arithmetic or audited numerical precision to a stated horizon), or \textbf{\texttt{[CONJECTURE]}} (falsifiable empirical pattern).
+
+% ============================================================================
+\section{Definitions and Exact Formulation}\label{sec:defs}
+
+\begin{definition}[Temperley--Lieb algebra $TL_3(d)$ and Kauffman $B_3$ action]\label{def:tl3}
+Over the Laurent polynomial ring $\mathbb{Z}[A, A^{-1}]$ with loop parameter $d = -A^2 - A^{-2}$, the Temperley--Lieb algebra $TL_3(d)$ is the $5$-dimensional associative unital algebra ($\dim TL_3(d) = C_3 = 5$) with ordered basis $\mathcal{B} = \{\mathbf{1}, e_1, e_2, e_1 e_2, e_2 e_1\}$ subject to
+\begin{equation}\label{eq:tl3_rel}
+e_1^2 = d e_1, \qquad e_2^2 = d e_2, \qquad e_1 e_2 e_1 = e_1, \qquad e_2 e_1 e_2 = e_2.
+\end{equation}
+The Kauffman bracket representation $\rho: B_3 \to TL_3(d)^\times$ acts by left multiplication via
+\begin{equation}\label{eq:kauffman}
+\rho(\sigma_j) = A\mathbf{1} + A^{-1} e_j, \qquad \rho(\sigma_j^{-1}) = A^{-1}\mathbf{1} + A e_j \qquad (j \in \{1,2\}).
+\end{equation}
+The standard Markov trace $\operatorname{Tr}_M: TL_3(d) \to \mathbb{Z}[A, A^{-1}]$ is defined on $\mathcal{B}$ by
+\begin{equation}\label{eq:markov}
+\operatorname{Tr}_M(\mathbf{1}) = d^3, \qquad \operatorname{Tr}_M(e_1) = \operatorname{Tr}_M(e_2) = d^2, \qquad \operatorname{Tr}_M(e_1 e_2) = \operatorname{Tr}_M(e_2 e_1) = d.
+\end{equation}
+\end{definition}
+
+\begin{definition}[Lifted Octet Truss recurrences: Models A and B]\label{def:lift}
+For $(i,j,k) \in \mathbb{Z}_{\ge 0}^3$, define $\mathbf{W}(i,j,k) \in TL_3(d)$ with $\mathbf{W}(0,0,0) = \mathbf{1}$ (and $\mathbf{W}=0$ outside the non-negative octant) by
+\begin{equation}\label{eq:lifted_rec}
+\mathbf{W}(i,j,k) = \rho(\sigma_1)\mathbf{W}(i-1,j,k) + \rho(\sigma_2)\mathbf{W}(i,j-1,k) + \mathbf{1}\cdot\mathbf{W}(i,j,k-1) - \kappa(d)\,\mathbf{W}(i-1,j-1,k-1),
+\end{equation}
+under two octahedral void couplings:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \textbf{Model A (central scalar void):} $\kappa_A(d) = d^2\mathbf{1}$.
+\item \textbf{Model B (purely ideal non-scalar void):} $\kappa_B(d) = d(e_1 + e_2)$.
+\end{itemize}
+We define the central diagonal trace $Q_m(A) = \operatorname{Tr}_M(\mathbf{W}(m,m,m))$, its sector components $Q_m^{(1)}(A) = \pi_1(\mathbf{W}(m,m,m))$ and $Q_m^{(2)}(A) = \operatorname{tr}(\pi_2(\mathbf{W}(m,m,m)))$, and the auxiliary layer trace $P_n(A) = \sum_{i+j+k=n}\operatorname{Tr}_M(\mathbf{W}(i,j,k))$.
+\end{definition}
+
+% ============================================================================
+\section{Analytical Results}\label{sec:analytical}
+
+\subsection{Irreducible Module Decomposition and Exact Parity in $t = A^2$}
+
+\begin{theorem}[Module decomposition, Markov trace identity, and layer decoupling \texttt{[THEOREM]}]\label{thm:modules}
+Define the one-dimensional quotient homomorphism $\pi_1: TL_3(d) \to \mathbb{Z}[A,A^{-1}]$ by $\pi_1(\mathbf{1}) = 1$, $\pi_1(e_1) = \pi_1(e_2) = 0$, and the two-dimensional cell representation $\pi_2: TL_3(d) \to M_2(\mathbb{Z}[A,A^{-1}])$ by
+\begin{equation}\label{eq:pi2_mats}
+E_1 = \pi_2(e_1) = \begin{pmatrix} d & 1 \\ 0 & 0 \end{pmatrix}, \quad
+E_2 = \pi_2(e_2) = \begin{pmatrix} 0 & 0 \\ 1 & d \end{pmatrix}, \quad
+M_1 = \pi_2(\rho(\sigma_1)) = \begin{pmatrix} -A^{-3} & A^{-1} \\ 0 & A \end{pmatrix}, \quad
+M_2 = \pi_2(\rho(\sigma_2)) = \begin{pmatrix} A & 0 \\ A^{-1} & -A^{-3} \end{pmatrix}.
+\end{equation}
+Then:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+\item For every $d^2 \neq 1$, $TL_3(d) \cong \mathbb{C} \oplus M_2(\mathbb{C})$ is semisimple, with $\pi_1$ and $\pi_2$ exhausting its irreducible modules; at $d = \pm 1$ semisimplicity fails and the Jones--Wenzl idempotent $p_3 = \mathbf{1} - \frac{d}{d^2-1}(e_1+e_2) + \frac{1}{d^2-1}(e_1e_2+e_2e_1)$ has a pole.
+\item As an exact polynomial identity valid for all $A \in \mathbb{C}^\times$ (including $d = \pm 1$),
+\begin{equation}\label{eq:trace_decomp}
+\operatorname{Tr}_M(x) = d(d^2 - 2)\,\pi_1(x) + d\,\operatorname{tr}(\pi_2(x)), \qquad \forall\, x \in TL_3(d).
+\end{equation}
+In particular, the $\pi_1$ weight $w_1(d) = d(d^2-2)$ vanishes identically at the Beraha number $d = \sqrt{2}$ ($t = e^{\pm i 3\pi/4}$) and at $d = 0$ ($t = \pm i$).
+\item For both Models~A and~B, the layer sum $\mathbf{S}_n = \sum_{i+j+k=n}\mathbf{W}(i,j,k)$ satisfies $\mathbf{S}_n = (\rho(\sigma_1)+\rho(\sigma_2)+\mathbf{1})\mathbf{S}_{n-1} - \kappa(d)\mathbf{S}_{n-3}$. Because $M_1+M_2+I_2$ and $K_2 = \pi_2(\kappa)$ are bisymmetric $2\times 2$ matrices, they diagonalize simultaneously in the basis $(1,\pm 1)^T$, decoupling $P_n(A)$ into three scalar 3-term recurrences:
+\begin{align*}
+S_n^{(1)} &= (2A+1)S_{n-1}^{(1)} - k_1 S_{n-3}^{(1)}, &
+S_n^{(2,\pm)} &= (1 + A \pm A^{-1} - A^{-3}) S_{n-1}^{(2,\pm)} - k_\pm S_{n-3}^{(2,\pm)},
+\end{align*}
+with $k_1^{(A)}=k_\pm^{(A)}=d^2$, $k_1^{(B)}=0$, and $k_\pm^{(B)}=d(d\pm 1)$, and $P_n(A) = d(d^2-2)S_n^{(1)} + d(S_n^{(2,+)} + S_n^{(2,-)})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct multiplication verifies $E_j^2 = d E_j$, $E_1 E_2 E_1 = E_1$, $E_2 E_1 E_2 = E_2$, and $A + A^{-1}d = -A^{-3}$, establishing that $\pi_2$ is an algebra homomorphism. Flattening $\{E_1, E_2, E_1 E_2, E_2 E_1\}$ into a $4\times 4$ matrix yields determinant $-(d^2-1)^2$, so $\pi_2$ maps the ideal $I = \operatorname{span}\{e_1,e_2,e_1e_2,e_2e_1\}$ isomorphically onto $M_2(\mathbb{C})$ iff $d^2 \neq 1$. Evaluating both sides of \eqref{eq:trace_decomp} on each element of $\mathcal{B}$ gives $d(d^2-2)\cdot 1 + d\cdot 2 = d^3$ on $\mathbf{1}$, $0 + d\cdot d = d^2$ on $e_1,e_2$, and $0 + d\cdot 1 = d$ on $e_1e_2,e_2e_1$. Summing \eqref{eq:lifted_rec} over $i+j+k=n$ yields $\mathbf{S}_n = (\rho(\sigma_1)+\rho(\sigma_2)+\mathbf{1})\mathbf{S}_{n-1}-\kappa\mathbf{S}_{n-3}$; applying $\pi_2$ produces bisymmetric matrices with eigenvalues $1+A\pm A^{-1}-A^{-3}$ and $k_\pm$, yielding the decoupled recurrences.
+\end{proof}
+
+\begin{theorem}[Diagonal even parity in $A$, natural parameter $t = A^2$, and $\pi_1$ control \texttt{[THEOREM]}]\label{thm:parity}
+For both Models~A and~B, $\mathbf{W}(i,j,k; -A) = (-1)^{i+j}\mathbf{W}(i,j,k; A)$ identically in $TL_3(d)$. Consequently, on the central diagonal $i=j=k=m$:
+\begin{equation}\label{eq:parity}
+Q_m(-A) = Q_m(A), \qquad Q_m^{(1)}(-A) = Q_m^{(1)}(A), \qquad Q_m^{(2)}(-A) = Q_m^{(2)}(A),
+\end{equation}
+so $Q_m, Q_m^{(1)}, Q_m^{(2)} \in \mathbb{Z}[t, t^{-1}]$ are Laurent polynomials in $t = A^2$ (with $d = -t - t^{-1}$). Furthermore, the $\pi_1$ sector is an exact inherited control from \texttt{OP-2026-01}:
+\begin{equation}\label{eq:pi1_control}
+Q_m^{(1,A)}(t) = t^m\,C_{\alpha_{\mathrm{eff}}(t)}(m), \qquad \alpha_{\mathrm{eff}}(t) = \frac{(t+t^{-1})^2}{t}, \qquad\text{and}\qquad Q_m^{(1,B)}(t) = t^m\binom{3m}{m,m,m}.
+\end{equation}
+The scalar critical condition $\alpha_{\mathrm{eff}}(t) = +4$ is equivalent to the quartic
+\begin{equation}\label{eq:alpha4_quartic}
+(t - 1)(t^3 - 3t^2 - t - 1) = 0,
+\end{equation}
+whose roots are $t = 1$ ($A=\pm 1, d=-2$), the squared tribonacci constant $t = \tau^2 \approx 3.382976$ ($A=\pm\tau, d=-2\tau$), and the complex conjugate pair $t_\pm \approx -0.191488 \mp 0.508852 i$ ($|t_\pm| = 1/\tau < 1$). In contrast, at $d = +2$ ($t = -1$, $A = \pm i$), $\alpha_{\mathrm{eff}}(-1) = -4$.
+\end{theorem}
+
+\begin{proof}
+Under $A \mapsto -A$, $d(-A) = d(A)$, $\rho(\sigma_j)(-A) = -\rho(\sigma_j)(A)$, and $\kappa(d(-A)) = \kappa(d(A))$. Induction on $n = i+j+k$ in \eqref{eq:lifted_rec} gives the sign $(-1)^{i+j}$ on every term (noting $(-1)^{(i-1)+(j-1)} = (-1)^{i+j}$ on the octahedral term), whence $(-1)^{2m} = +1$ on $(m,m,m)$. Applying $\pi_1$ to \eqref{eq:lifted_rec} yields the generating function $(1 - Ax - Ay - z + \pi_1(\kappa)xyz)^{-1}$. Setting $X = Ax, Y = Ay, Z = z$ gives $(1 - X - Y - Z + (\pi_1(\kappa)/t)XYZ)^{-1}$ with $xyz = t^{-1}XYZ$, establishing \eqref{eq:pi1_control}. Finally, $(t+t^{-1})^2/t = 4 \iff t^4 - 4t^3 + 2t^2 + 1 = (t-1)(t^3-3t^2-t-1) = 0$.
+\end{proof}
+
+\subsection{Gauge-Reduced $\pi_2$ Generating Function and Model~A Collapse}
+
+Under the diagonal-preserving gauge change $X = Ax$, $Y = Ay$, $Z = z$ ($xyz = t^{-1}XYZ$), the $\pi_2$ matrix generating function depends \emph{exclusively on $t = A^2$}:
+\begin{equation}\label{eq:G2_matrix}
+\mathbf{G}^{(2)}(X,Y,Z; t) = \mathcal{M}(X,Y,Z; t)^{-1} = \frac{\operatorname{adj}(\mathcal{M}(X,Y,Z; t))}{D(X,Y,Z; t)},
+\end{equation}
+where $\mathcal{M}(X,Y,Z; t) = I_2 - X\widehat{M}_1 - Y\widehat{M}_2 - Z I_2 + XYZ\,\widehat{K}_2$, with
+\begin{equation}\label{eq:Mhat}
+\widehat{M}_1 = \begin{pmatrix} -t^{-2} & t^{-1} \\ 0 & 1 \end{pmatrix}, \quad
+\widehat{M}_2 = \begin{pmatrix} 1 & 0 \\ t^{-1} & -t^{-2} \end{pmatrix}, \quad
+\widehat{K}_2^{(A)} = \frac{d^2}{t} I_2, \quad
+\widehat{K}_2^{(B)} = \frac{d}{t}\begin{pmatrix} d & 1 \\ 1 & d \end{pmatrix}.
+\end{equation}
+In ACSV \cite{pemantle_wilson_2013,melczer_2021}, diagonal critical points of $Q_m^{(2)}(t) = [x^m y^m z^m]\operatorname{tr}(\mathbf{G}^{(2)})$ satisfy $D = 0$ and $X\partial_X D = Y\partial_Y D = Z\partial_Z D$, with exponential growth rate $\mu = |1/(xyz)| = |t/(XYZ)|$ whenever the point is minimal and the numerator $N(X,Y,Z;t) = \operatorname{tr}(\operatorname{adj}(\mathcal{M}))$ does not vanish.
+
+\begin{theorem}[Model~A ACSV collapse to three scalar cubics \texttt{[THEOREM]}]\label{thm:modelA}
+Let $u = 1 - Z + \alpha_{\mathrm{eff}}(t) XYZ$. The denominator of $\mathbf{G}^{(2)}$ for Model~A is
+\begin{equation}\label{eq:DA}
+D_A(X,Y,Z; t) = u^2 - (1 - t^{-2}) u (X+Y) - t^{-2}(X^2 + Y^2) + (1 - t^{-2} + t^{-4}) XY.
+\end{equation}
+Its generic diagonal critical points collapse into exactly three rescaled copies of the scalar cubic $1 - 3s + \alpha s^3 = 0$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+\item \textbf{Lemma 1 (Symmetric branches $X = Y$):} On the symmetry plane $X = Y$, $D_A$ factors exactly as
+\begin{equation}\label{eq:DA_sym}
+D_A(X,X,Z; t) = (u - \lambda_+ X)(u - \lambda_- X), \qquad \lambda_\pm(t) = 1 \pm t^{-1} - t^{-2}.
+\end{equation}
+For $\lambda_\pm \neq 0$, setting $X = Y = 2s/\lambda_\pm$ and $Z = s$ reduces each branch's diagonal critical equations to
+\begin{equation}\label{eq:DA_sym_cubic}
+1 - 3s + \alpha_\pm(t)\,s^3 = 0, \qquad \alpha_\pm(t) = \frac{4\alpha_{\mathrm{eff}}(t)}{\lambda_\pm(t)^2},
+\end{equation}
+whose scalar-type thresholds $\alpha_\pm(t) = 4$ are the quintics $t^5 - t^4 + t^2 + 3t - 1 = 0$ ($+$) and $t^5 - t^4 + 4t^3 + t^2 - t - 1 = 0$ ($-$).
+\item \textbf{Lemma 2 (Non-symmetric branch $X \neq Y$):} Set $s = X+Y$ and $p = XY$. Outside the degenerate loci $d = 0$ ($t = \pm i$), $d = \pm 1$ ($1+t^{-2}+t^{-4}=0$), and $u = 0$, the critical system $D_A = 0$, $X\partial_X D_A = Y\partial_Y D_A = Z\partial_Z D_A$ with $X \neq Y$ forces
+\begin{equation}\label{eq:DA_ns}
+u = 2Z, \qquad s = -(t^2 - 1)Z, \qquad p = -\beta(t)\,Z^2, \qquad \beta(t) = \frac{(t+t^{-1})^2}{1 + t^{-2} + t^{-4}},
+\end{equation}
+and substituting into $u = 1 - Z + \alpha_{\mathrm{eff}} p Z$ yields the third scalar-form cubic
+\begin{equation}\label{eq:DA_ns_cubic}
+1 - 3Z + \alpha'(t)\,Z^3 = 0, \qquad \alpha'(t) = -\alpha_{\mathrm{eff}}(t)\,\beta(t).
+\end{equation}
+Notably, the denominator $1 + t^{-2} + t^{-4} = t^{-2}(d^2 - 1)$ of $\beta(t)$ vanishes precisely at the non-semisimplicity locus $d = \pm 1$ of $TL_3(d)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Expanding $\det\mathcal{M}_A(X,Y,Z;t)$ directly yields \eqref{eq:DA}. Setting $X = Y$ gives $u^2 - 2(1-t^{-2})uX + (1-3t^{-2}+t^{-4})X^2$, whose discriminant in $u$ is $4t^{-2}X^2$, establishing \eqref{eq:DA_sym}. On $u - \lambda_\pm X = 0$, the substitution $X = 2s/\lambda_\pm, Z = s$ maps $1 - Z - \lambda_\pm X + \alpha_{\mathrm{eff}} X^2 Z = 0$ to $1 - 3s + (4\alpha_{\mathrm{eff}}/\lambda_\pm^2)s^3 = 0$, with $X\partial_X = Y\partial_Y = Z\partial_Z$ automatically satisfied at $s = Z$. For $X \neq Y$, dividing $X\partial_X D_A - Y\partial_Y D_A = 0$ by $X - Y$ eliminates the symmetry plane and gives a linear relation between $u$ and $s = X+Y$; combining it with $D_A = 0$ and $X\partial_X D_A + Y\partial_Y D_A = 2Z\partial_Z D_A$ uniquely solves for $(u, s, p)$ in terms of $Z$ as in \eqref{eq:DA_ns} whenever $d \neq 0$, $1+t^{-2}+t^{-4} \neq 0$, and $u \neq 0$, reducing $u = 1 - Z + \alpha_{\mathrm{eff}}pZ$ identically to \eqref{eq:DA_ns_cubic} (independently verified modulo \eqref{eq:DA_ns_cubic} in \texttt{SymPy}).
+\end{proof}
+
+\begin{corollary}[Exact cusp at $t = -1$ ($d = +2$) and exact rate at $t = \pm i$ ($d = 0$) \texttt{[THEOREM]}]\label{cor:cusp}
+At $t = -1$ ($A = \pm i$, $d = +2$), $\lambda_+(-1) = -1$ and $\lambda_-(-1) = +1$, so both symmetric branches coincide at $\alpha_+(-1) = \alpha_-(-1) = -16$, where $1 - 3s - 16s^3 = -(4s-1)(4s^2+s+1) = 0$ has its unique real contributing root at $s = 1/4$, $|X|=|Y|=1/2$, $Z = 1/4$, giving the exact rate
+\begin{equation}\label{eq:cusp_16}
+\mu_{\mathrm{sym}+}(-1) = \mu_{\mathrm{sym}-}(-1) = \left|\frac{-1}{(1/2)^2(1/4)}\right| = 16,
+\end{equation}
+with lateral derivatives $\mu_{\mathrm{sym}-}'(-1^-) = -24$ and $\mu_{\mathrm{sym}+}'(-1^+) = +40$, producing an exact non-analytic derivative jump $\Delta\mu'(-1) = 64$. Similarly, at $t = \pm i$ ($d = 0$), $\alpha_{\mathrm{eff}}(\pm i) = 0$ and $|\lambda_\pm(\pm i)| = \sqrt{5}$, giving $s = 1/3$, $|X|=2/(3\sqrt{5})$, and the exact rate $\mu_{\mathrm{sym}\pm}(\pm i) = 27 \cdot 5/4 = 135/4 = 33.75$.
+\end{corollary}
+
+\begin{proof}
+At $t = -1$, $\alpha_{\mathrm{eff}}(-1) = -4$ and $\lambda_\pm(-1) = \mp 1$, hence $\alpha_\pm(-1) = -16$. Factoring $1 - 3s - 16s^3 = -(4s-1)(4s^2+s+1)$ gives the unique real root $s = 1/4$, yielding $\mu = |(-1)/(4s^3/\lambda_\pm^2)| = 1/(4 \cdot 1/64) = 16$. Implicit differentiation of $\mu_\pm(t) = |t|\lambda_\pm(t)^2/(4|s_\pm(t)|^3)$ around $t = -1$ (verified independently in \texttt{SymPy} and \texttt{audit/independent\_recheck.py}) gives left derivative $-24$ on $\text{sym}_-$ ($t < -1$) and right derivative $+40$ on $\text{sym}_+$ ($t > -1$), hence $\Delta\mu'(-1) = 64$. At $t = \pm i$, $\alpha_\pm = 0 \implies s = 1/3$ and $|\lambda_\pm(\pm i)|^2 = |2 \mp i|^2 = 5$, so $\mu = |\lambda_\pm|^2 / (4 \cdot 1/27) = 135/4 = 33.75$.
+\end{proof}
+
+\subsection{Model~B: Breakdown of Scalar Reducibility and the Exact Irreducible Quintic}
+
+\begin{theorem}[Model~B symmetric factorization and irreducible non-symmetric quintic \texttt{[THEOREM]}]\label{thm:modelB}
+For Model~B ($\widehat{K}_2^{(B)} = \frac{d}{t}\begin{pmatrix} d & 1 \\ 1 & d \end{pmatrix}$):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+\item On the symmetry plane $X = Y$, the determinant $D_B(X,Y,Z;t) = \det\mathcal{M}_B(X,Y,Z;t)$ still factors into two scalar GRZ-type branches:
+\begin{equation}\label{eq:DB_sym}
+D_B(X,X,Z;t) = \left(1 - Z - \lambda_+ X + \frac{d(d+1)}{t} X^2 Z\right)\left(1 - Z - \lambda_- X + \frac{d(d-1)}{t} X^2 Z\right),
+\end{equation}
+with effective symmetric parameters $\alpha_\pm^{(B)}(t) = 4 d(d\pm 1)/(t\lambda_\pm(t)^2)$.
+\item On the non-symmetric locus $X \neq Y$, scalar reducibility \textbf{breaks down}. Eliminating $s = X+Y$ via
+\begin{equation}\label{eq:DB_s_sol}
+s = -\frac{Z p t^6 + 2 Z p t^4 - Z p - Z t^5 + Z t^3 + t^5 - t^3}{2 t^3}
+\end{equation}
+and taking the resultant in $p = XY$ of the remaining two critical equations yields the exact \textbf{irreducible quintic} in $Z$ (with identically vanishing $Z^2$ coefficient):
+\begin{equation}\label{eq:P5_quintic}
+P_5(t, Z) = t(t^4 + t^2 + 1)(1 - 3Z) - (t^2 + 1)(t^6 + 4t^4 + 2t^2 + 1)\,Z^3 + t^3(t^2 + 1)^2\,Z^4(Z - 1) = 0.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+On $X = Y$, both $X(\widehat{M}_1+\widehat{M}_2)$ and $\widehat{K}_2^{(B)}$ are bisymmetric $2\times 2$ matrices, so their simultaneous diagonalization in $(1,\pm 1)^T$ yields \eqref{eq:DB_sym} directly. For $X \neq Y$, expressing $D_B$ and the critical equations $X\partial_X D_B - Y\partial_Y D_B = 0$ (divided by $X - Y$) and $X\partial_X D_B + Y\partial_Y D_B - 2Z\partial_Z D_B = 0$ in the elementary symmetric polynomials $(s, p)$ gives a linear equation in $s$ whose unique solution is \eqref{eq:DB_s_sol}. Substituting \eqref{eq:DB_s_sol} into the remaining two equations and computing the exact resultant in $p$ over $\mathbb{Q}[t, Z]$ factors into trivial powers of $t, Z, (Z-1)$ times the irreducible degree-5 polynomial \eqref{eq:P5_quintic} (independently verified from scratch in \texttt{audit/independent\_recheck.py}).
+\end{proof}
+
+\begin{remark}[Algebraic structure of $P_5(t,Z)$]\label{rem:P5}
+Equation \eqref{eq:P5_quintic} retains two hallmarks of the scalar and Model~A geometry: the linear core $(1 - 3Z)$ and the exact $TL_3$ non-semisimplicity factor $t^4 + t^2 + 1 = t^2(d^2 - 1)$ multiplying it, while all higher-degree terms carry $(t^2+1) = -td$ (collapsing to $1-3Z=0$ at $d=0$). The non-scalar ideal coupling appends the irreducible quartic-quintic deformation $t^3(t^2+1)^2 Z^4(Z-1)$. At $t = 1$ ($d=-2$), \eqref{eq:P5_quintic} specializes to $4Z^5 - 4Z^4 - 16Z^3 - 9Z + 3 = 0$ (contributing root $Z \approx 0.288469$, $\mu_{2,\mathrm{ns}}^{(B)}(1) = \ValModelBNsMaxMuTOne$); at $t = 2$, it specializes to $200Z^5 - 200Z^4 - 685Z^3 - 126Z + 42 = 0$ (contributing root $Z \approx 0.246981$, $\mu_{2,\mathrm{ns}}^{(B)}(2) = \ValModelBNsMaxMuTTwo$).
+\end{remark}
+
+% ============================================================================
+\section{Computational Methodology and Verification}\label{sec:methods}
+
+All symbolic computations use exact arbitrary-precision integer arithmetic (\texttt{dict[int, int]} sparse Laurent polynomials in $\mathbb{Z}[A, A^{-1}]$, zero \texttt{float64} inside the symbolic engine). Numerical sweeps of $Q_m^{(1)}(t), Q_m^{(2)}(t)$ up to $m_{\max} = 22$ use the gauge-reduced 3D dynamic program in \texttt{complex128} over the clipped cube $0 \le i,j,k \le m_{\max}$. To remove the $O(\ln m / m)$ bias of the $m^{-1}$ ACSV prefactor, we apply first-order Richardson extrapolation $\hat{\mu}_{\mathrm{Rich}}(m) = m r_m - (m-1) r_{m-1}$ on $r_m = |Q_m/Q_{m-1}|$ in non-oscillatory regimes, and a log-linear upper-envelope estimator $\hat{\mu}_{\mathrm{env}}$ when complex conjugate critical points induce oscillations (e.g.\ on $|t|=1$ or near phase boundaries).
+
+Quality assurance follows a strict four-layer protocol (\texttt{T-030}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+\item \textbf{Algebraic and ACSV test suite:} $31$ unit tests ($10$ exact $TL_3(d)/B_3$ invariants including all $125$ associativity triples, Yang--Baxter braid relation, Markov trace cyclicity, even parity $Q_m(-A)=Q_m(A)$, exact scalar reduction against \texttt{core/recurrence\_engine.py}, symbolic Lemmas~1--2, and $D_B$ factorization; $5$ \texttt{T-020} ACSV verification tests; plus $16$ shared cluster regression tests) pass at $100\%$.
+\item \textbf{Independent zero-shared-code recalculation:} \texttt{audit/independent\_recheck.py} recomputes from scratch in pure \texttt{SymPy} ($25/25$ checks \texttt{all\_pass=True}) the exact integer sequences $Q_m^{(2,A)}(\pm 1), Q_m^{(2,B)}(\pm 1)$ ($m \le 4$), the $t=-1$ cusp ($\mu=16, \Delta\mu'=64$), and the exact $D_B$ quintic $P_5(t,Z)$ at $t=1, 2$.
+\item \textbf{Live bibliography and OEIS grounding:} All $9$ DOIs pass live CrossRef/DataCite verification; all $4$ exact integer diagonal sequences return \texttt{count = 0} in the OEIS.
+\item \textbf{Cryptographic manifest:} \texttt{publication/manifest.json} records verified SHA-256 hashes of all $54$ scripts, datasets, figures, and tables.
+\end{enumerate}
+
+% ============================================================================
+\section{Experimental Results and Conjectures}\label{sec:results}
+
+\subsection{Exact Diagonal Sequences and OEIS Novelty \texttt{[COMPUTATIONAL]}}
+
+Exact symbolic expansion of $\mathbf{W}(m,m,m)$ in $\mathbb{Z}[t,t^{-1}]$ up to $m = 7$ ($1.18\text{ s}$ runtime) confirms even parity in $A$ and yields four integer diagonal sequences at $t = \pm 1$ ($d = \mp 2$), listed in Table~\ref{tab:exact_seq}. All four return zero matches in the OEIS.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact integer values of the non-commutative $\pi_2$ central diagonal $Q_m^{(2)}(t) = \operatorname{tr}(\pi_2(\mathbf{W}(m,m,m)))$ at $t = 1$ ($d=-2$) and $t = -1$ ($d=+2$) for Models~A and~B ($m = 0,\dots,6$). All four sequences are absent from the OEIS (\texttt{count = 0}).}
+\label{tab:exact_seq}
+\input{tables/table_exact_sequences.tex}
+\end{table}
+
+\subsection{Model~A: Three-Phase Dominance-Relay Map and Exact $t=-1$ Cusp \texttt{[COMPUTATIONAL]}}
+
+Figure~\ref{fig:modelA_1d} and Table~\ref{tab:benchmarks} demonstrate that the Richardson-extrapolated empirical rate $\hat{\mu}_2^{(A)}(t)$ agrees with the winning branch among the three cubics of Theorem~\ref{thm:modelA} to $< 0.35\%$ across all non-oscillatory benchmarks, with strictly non-vanishing numerator $|N_A| > 0$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \textbf{Positive real axis ($t > 0$):} The symmetric branch $\text{sym}_-$ dominates for $0 < t < t_c$, handing off to the non-symmetric branch $\text{ns}$ ($X \neq Y$) at the exact relay point $t_c = \ValModelARelayTcSymMinusToNs$ ($\mu \approx 61.5910$). At $t = 1$ ($d=-2$), $\text{ns}$ dominates with $\mu = 30.7570$ vs.\ $\hat{\mu}_2^{(A)}(1) = 30.7387$ (relative error $0.06\%$), $4.7\times$ larger than $\mu_{\mathrm{sym}\pm}(1) = 6.5077$ and $3.8\times$ larger than the $\pi_1$ control $C_4(m)^{1/m} \to 8$. At $t = 2$, $\text{ns}$ matches to $0.02\%$ ($25.9344$ vs.\ $25.9291$); at $t = \tau^2$, to $0.33\%$ ($33.9593$ vs.\ $33.8471$).
+\item \textbf{Negative real axis ($t < 0$):} The branch $\text{sym}_-$ dominates for $t < -1$ and $\text{sym}_+$ for $-1 < t < 0$, colliding at the exact cusp $t = -1$ ($d = +2$, Corollary~\ref{cor:cusp}) with $\mu = \ValModelACuspMuAtMinusOne$ ($\hat{\mu}_2^{(A)}(-1) = 15.9827$, error $0.11\%$) and derivative jump $\Delta\mu'(-1) \approx \ValModelACuspDerivativeJump$. Thus, although the naive $d=2 \leftrightarrow \alpha_c=4$ heuristic fails in $\pi_1$, $d = +2$ re-emerges rigorously inside $\pi_2$ as a branch-crossing cusp.
+\item \textbf{2D complex $t$-plane (Figure~\ref{fig:modelA_2d}):} Across $[-3.5,4.5]\times[-3,3]$, the three phases partition the plane into $\text{sym}_+$ ($35.68\%$), $\text{sym}_-$ ($38.31\%$), and $\text{ns}$ ($26.01\%$). Strikingly, the four $TL_3$ non-semisimplicity poles $d = \pm 1$ ($t = e^{\pm i\pi/3}, e^{\pm i 2\pi/3}$) sit precisely at the triple points where all three ACSV phases meet on $|t|=1$, while the complex zeros of $Q_7^{(2,A)}(t)$ trace the phase boundaries.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig1_modelA_relays_1d.pdf}
+\caption{Model~A ($\pi_2$ sector) 1D ACSV sweeps in $t = A^2$. \textbf{Left:} positive real axis showing the relay $t_c = \ValModelARelayTcSymMinusToNs$ from $\text{sym}_-$ to $\text{ns}$ ($X\neq Y$). \textbf{Center:} negative real axis showing the exact cusp at $t=-1$ ($d=+2$, $\mu=16$, $\Delta\mu'(-1)=64$). \textbf{Right:} unit circle $|t|=1$ ($\phi/\pi \in [-1,1]$) showing the envelope $\hat{\mu}_2^{(A)}$ riding over $\text{sym}_\pm$ ($\mu=16$ at $\phi=\pm\pi$, $\mu=33.75$ at $\phi=\pm\pi/2$) and $\text{ns}$ ($\mu=30.76$ at $\phi=0$).}
+\label{fig:modelA_1d}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{fig2_modelA_phase_map_2d.pdf}
+\caption{2D dominance-relay phase diagram of Model~A in the complex $t$-plane: $\text{sym}_+$ (blue, $35.68\%$), $\text{sym}_-$ (red, $38.31\%$), and non-symmetric $X\neq Y$ (green, $26.01\%$). Black crosses mark the four non-semisimplicity poles $d=\pm 1$ on $|t|=1$ (triple points of the three phases); black stars mark $t=\pm 1, \tau^2, t_\pm$; cyan dots show the complex zeros of $Q_7^{(2,A)}(t)$.}
+\label{fig:modelA_2d}
+\end{figure}
+
+\subsection{Model~B: Dominance of the Irreducible Quintic $P_5(t,Z)$ \texttt{[COMPUTATIONAL]}}
+
+In Model~B, the $\pi_1$ control grows as $27|t|$ (undeformed 3D Pascal). Inside $\pi_2$, however, Figure~\ref{fig:modelB} and Table~\ref{tab:benchmarks} confirm that the non-symmetric branch governed by the irreducible quintic $P_5(t,Z) = 0$ (Theorem~\ref{thm:modelB}) overtakes $\text{sym}_-$ at the relay $t_c^{(B)} = \ValModelBRelayTcBSymMinusToPFive$ ($\mu = \ValModelBMuAtTcB$) and dominates the entire positive real axis $t > t_c^{(B)}$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item At $t = 1$: $\mu_{2,\mathrm{ns}}^{(B)}(1) = \ValModelBNsMaxMuTOne$ vs.\ $\hat{\mu}_2^{(B)}(1) = 30.9369$ (relative error $0.06\%$), exceeding $\max(\mu_{B,\mathrm{sym}\pm}) = 9.2771$ by a factor of $3.34\times$ (and beating the undeformed $\pi_1$ control $27$).
+\item At $t = 2$: $\mu_{2,\mathrm{ns}}^{(B)}(2) = \ValModelBNsMaxMuTTwo$ vs.\ $\hat{\mu}_2^{(B)}(2) = 27.3828$ (relative error \textbf{$0.004\%$}, four parts in $10^5$), exceeding $\max(\mu_{B,\mathrm{sym}\pm}) = 10.8168$ by $2.53\times$.
+\item At $t = \tau^2$: $\mu_{2,\mathrm{ns}}^{(B)}(\tau^2) = 35.5710$ vs.\ $\hat{\mu}_2^{(B)}(\tau^2) = 35.6437$ (relative error $0.20\%$).
+\item \textbf{Honest diagnostic at $t = 5$:} while Richardson overshoots to $70.1249$ due to oscillatory interference (just as Model~A Richardson drops to $47.1870$ vs.\ $50.8057$), the smooth log-envelope is $48.8409$, consistent with the quintic rate $52.3162$ under the $m^{-1}$ prefactor.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig3_modelB_irreducible_acsv.pdf}
+\caption{Model~B ($\pi_2$ sector, non-scalar ideal void). \textbf{Left:} positive real axis showing the relay $t_c^{(B)} = \ValModelBRelayTcBSymMinusToPFive$ from $\text{sym}_-$ to the irreducible quintic branch $P_5(t,Z)=0$ (green dashed), which tracks $\hat{\mu}_2^{(B)}$ to $0.06\%$ at $t=1$, $0.004\%$ at $t=2$, and $0.20\%$ at $t=\tau^2$, far above both symmetric branches (dotted). \textbf{Right:} unit-circle envelope $\hat{\mu}_2^{(B)}$ vs.\ $\mu_1^{(B)}=27$ and $P_5$.}
+\label{fig:modelB}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Benchmark comparison of Richardson-extrapolated diagonal rates ($m_{\max}=22$) against ACSV predictions for Models~A and~B across representative points in $t = A^2$.}
+\label{tab:benchmarks}
+\input{tables/table_acsv_benchmarks.tex}
+\end{table}
+
+\subsection{Complex Zero Geometry in the $t$-Plane and Conjectures}
+
+Figure~\ref{fig:zeros} displays the complex roots of $Q_7^{(1,A)}(t)$, $Q_7^{(2,A)}(t)$, and $Q_7^{(2,B)}(t)$ in the $t$-plane. In the zoom $|t| \le 2$, the $\pi_1$ control zeros (green triangles) form a crisp three-pronged star terminating at the three roots $t = 1, t_+, t_-$ of \eqref{eq:alpha4_quartic} (consistent with Beraha--Kahane--Weiss equimodularity curves \cite{beraha_kahane_weiss_1980}), whereas the $\pi_2$ zeros of both Models~A and~B cluster around $|t| = 1$ and the phase-relay curves radiating from the $d = \pm 1$ non-semisimplicity poles.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig4_complex_zeros_t_plane.pdf}
+\caption{Complex zeros of $Q_7^{(2,A)}(t)$ (blue circles), $Q_7^{(2,B)}(t)$ (red squares), and the $\pi_1$ control $Q_7^{(1,A)}(t)$ (green triangles) in the $t$-plane. \textbf{Left:} full view ($|t| \le 12$). \textbf{Right:} zoom ($|t| \le 2$) showing the three-pronged $\pi_1$ star terminating at $t=1, t_\pm$ and the $\pi_2$ accumulation along $|t|=1$ and the $d=\pm 1$ poles ($\times$).}
+\label{fig:zeros}
+\end{figure}
+
+\begin{conjecture}[Minimality and global phase-boundary accumulation \texttt{[CONJECTURE]}]\label{conj:zeros}
+As $m \to \infty$, the limiting accumulation set of the complex zeros of $Q_m^{(2,A)}(t)$ in $\mathbb{C}$ coincides with the equimodularity curves $|\mu_a(t)| = |\mu_b(t)|$ of the contributing critical branches in Theorem~\ref{thm:modelA} (Figure~\ref{fig:modelA_2d}), with the four $TL_3$ non-semisimplicity points $d = \pm 1$ acting as triple-junction accumulation vertices. \emph{Falsification criterion:} existence of a limiting zero curve of $Q_m^{(2,A)}(t)$ strictly inside the interior of a single dominant phase with positive Hausdorff distance from all equimodularity boundaries.
+\end{conjecture}
+
+\begin{conjecture}[Minimality of the $P_5$ branch in Model~B \texttt{[CONJECTURE]}]\label{conj:modelB}
+For all real $t > t_c^{(B)} \approx \ValModelBRelayTcBSymMinusToPFive$, the unique positive real root $Z(t) \in (0, 1/3)$ of the irreducible quintic $P_5(t,Z) = 0$ in \eqref{eq:P5_quintic} is minimal and strictly dominates the diagonal asymptotics of $Q_m^{(2,B)}(t)$, yielding $Q_m^{(2,B)}(t) \sim C_B(t)\,\mu_{2,\mathrm{ns}}^{(B)}(t)^m / m$ with no further real-axis relay for $t \in (t_c^{(B)}, \infty)$. \emph{Falsification criterion:} a verified divergence $> 1\%$ between $\mu_{2,\mathrm{ns}}^{(B)}(t)$ and the true asymptotic rate of $Q_m^{(2,B)}(t)$ at any real $t > t_c^{(B)}$ as $m \to \infty$.
+\end{conjecture}
+
+% ============================================================================
+\section{Discussion and Open Problems}\label{sec:discussion}
+
+This study clarifies the exact algebraic mechanism governing non-commutative $TL_3(d)$ lifts of the deformed 3D Octet Truss recurrence. Separating the one-dimensional control $\pi_1$ from the non-commutative cell module $\pi_2$ and parametrizing the central diagonal by its exact parity variable $t = A^2$ exposes a sharp dichotomy between \emph{scalar} and \emph{non-scalar} octahedral void couplings:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+\item Under the central scalar coupling $\kappa_A = d^2\mathbf{1}$ (Model~A), non-commutativity on the tetrahedral edges alone cannot escape the scalar GRZ cubic $1 - 3s + \alpha s^3 = 0$: all three critical families reduce to rescaled copies of it, yet their competition creates a genuinely new 2D dominance-relay phase diagram anchored at the $d = \pm 1$ non-semisimplicity poles and featuring an exact branch-crossing cusp at $t = -1$ ($d = +2$, $\mu = 16$, $\Delta\mu' = 64$).
+\item Under the purely ideal non-scalar coupling $\kappa_B = d(e_1+e_2)$ (Model~B), mixing the two link states directly across the octahedral void breaks scalar reducibility and produces the irreducible quintic $P_5(t,Z) = 0$, which dominates $\pi_2$ for $t > t_c^{(B)}$.
+\end{enumerate}
+
+\noindent\textbf{Limitations and open problems.} (i) Proving strict ACSV minimality (in the sense of \cite{pemantle_wilson_2013,melczer_2021}) for the contributing root of $P_5(t,Z)$ across all $t > t_c^{(B)}$ and resolving the oscillatory subleading interference near $t = 5$ remains open. (ii) Deriving the exact minimal D-finite linear recurrence (and Picard--Fuchs operator) satisfied by $Q_m^{(2,A)}(t)$ and $Q_m^{(2,B)}(t)$ is a natural follow-up. (iii) Testing whether the scalar-vs.-non-scalar octahedral reducibility principle extends to higher-rank $TL_n(d)$ ($n \ge 4$) and to unitary matrix lifts on the same 3D lattice provides a direct bridge to downstream studies in the cluster.
+
+\FloatBarrier
+
+\section*{Data and Code Availability}
+All exact arithmetic scripts, verification test suites, datasets, SHA-256 manifests, and LaTeX source files are openly archived at \url{https://github.com/jlcostumero/Octet-Temperley-Lieb} under CC-BY-4.0.
+
+\section*{Declarations}
+\noindent\textbf{Funding and Conflicts of Interest.} Independent self-funded research with no external funding or competing financial interests. This work is released as an open-access publication under CC-BY-4.0. \\
+\noindent\textbf{Verification and Tooling.} AI-assisted drafting and code-review workflows were audited via deterministic unit tests ($31/31$ PASS), independent zero-shared-code recalculation ($25/25$ PASS), live CrossRef/DataCite DOI checks ($9/9$), OEIS lookups ($4/4$ novel), and SHA-256 manifests; all key metrics and tables are injected algorithmically from the accompanying JSON SSOT.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

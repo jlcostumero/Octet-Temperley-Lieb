@@ -1,0 +1,30 @@
+{
+  "title": "Non-Commutative B_3 / TL_3(d) Lifts, Diagonal Asymptotics, and Spectral Transitions on the 3D Octet Truss",
+  "description": "Lifting the scalar Octet Truss 3D recurrence to the non-commutative Temperley-Lieb algebra TL_3(d) via the Kauffman representation of B_3, we study the central diagonal Q_m^(2)(t) = tr(pi_2(W(m,m,m))) under ACSV analysis of the two void determinants D_A and D_B. Model A (central scalar void) exhibits a three-phase dominance-relay map with a sharp cusp at t = -1; Model B (purely ideal non-scalar void) is governed by an irreducible quintic P_5(t,Z) that dominates the entire positive real axis.",
+  "creators": [
+    {
+      "name": "Costumero Burgos, José Luis",
+      "orcid": "0009-0009-6913-6954"
+    }
+  ],
+  "license": "CC-BY-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-24",
+  "keywords": [
+    "Temperley-Lieb algebra",
+    "Braid group B_3",
+    "Octet Truss",
+    "ACSV",
+    "non-commutative recurrence",
+    "diagonal asymptotics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25465861",
+      "scheme": "doi",
+      "relation": "isDerivedFrom"
+    }
+  ],
+  "upload_type": "publication",
+  "access_right": "open"
+}

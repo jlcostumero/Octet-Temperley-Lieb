@@ -1,0 +1,141 @@
+{
+ "all_pass": true,
+ "checks": {
+  "Q2A_1_m0": {
+   "recomputed": 2,
+   "stored": 2.0,
+   "pass": true
+  },
+  "Q2A_1_m1": {
+   "recomputed": -14,
+   "stored": -14.0,
+   "pass": true
+  },
+  "Q2A_1_m2": {
+   "recomputed": 218,
+   "stored": 218.0,
+   "pass": true
+  },
+  "Q2A_1_m3": {
+   "recomputed": -4784,
+   "stored": -4784.0,
+   "pass": true
+  },
+  "Q2A_1_m4": {
+   "recomputed": 114362,
+   "stored": 114362.0,
+   "pass": true
+  },
+  "Q2A_-1_m0": {
+   "recomputed": 2,
+   "stored": "(2+0j)",
+   "pass": true
+  },
+  "Q2A_-1_m1": {
+   "recomputed": -2,
+   "stored": "(-2+0j)",
+   "pass": true
+  },
+  "Q2A_-1_m2": {
+   "recomputed": 26,
+   "stored": "(26+0j)",
+   "pass": true
+  },
+  "Q2A_-1_m3": {
+   "recomputed": -512,
+   "stored": "(-512+0j)",
+   "pass": true
+  },
+  "Q2A_-1_m4": {
+   "recomputed": 4922,
+   "stored": "(4922+0j)",
+   "pass": true
+  },
+  "Q2B_1_m0": {
+   "recomputed": 2,
+   "stored": 2.0,
+   "pass": true
+  },
+  "Q2B_1_m1": {
+   "recomputed": -14,
+   "stored": -14.0,
+   "pass": true
+  },
+  "Q2B_1_m2": {
+   "recomputed": 226,
+   "stored": 226.0,
+   "pass": true
+  },
+  "Q2B_1_m3": {
+   "recomputed": -4880,
+   "stored": -4880.0,
+   "pass": true
+  },
+  "Q2B_1_m4": {
+   "recomputed": 117178,
+   "stored": 117178.0,
+   "pass": true
+  },
+  "Q2B_-1_m0": {
+   "recomputed": 2,
+   "stored": "(2+0j)",
+   "pass": true
+  },
+  "Q2B_-1_m1": {
+   "recomputed": -2,
+   "stored": "(-2+0j)",
+   "pass": true
+  },
+  "Q2B_-1_m2": {
+   "recomputed": 34,
+   "stored": "(34+0j)",
+   "pass": true
+  },
+  "Q2B_-1_m3": {
+   "recomputed": -608,
+   "stored": "(-608+0j)",
+   "pass": true
+  },
+  "Q2B_-1_m4": {
+   "recomputed": 7738,
+   "stored": "(7738+0j)",
+   "pass": true
+  },
+  "DA_cusp_mu16_t_minus1": {
+   "sym_plus": 16.0,
+   "sym_minus": 16.0,
+   "pass": true
+  },
+  "DA_cusp_derivative_jump": {
+   "left": -23.99999399571584,
+   "right": 40.000079337687566,
+   "jump": 64.0000733334034,
+   "pass": true
+  },
+  "DB_quintic_t1_proportional": {
+   "ratio": 156.0,
+   "pass": true
+  },
+  "DB_ns_root_mu_t1": {
+   "mu": 30.95546616228816,
+   "target": 30.95546616228816,
+   "diff": 0.0,
+   "pass": true
+  },
+  "DB_ns_roots_t2_diagnostic": {
+   "roots_mu": [
+    2.3612814780194378,
+    2.882167220504791,
+    2.9865048181800886,
+    3.1564031262112486,
+    3.1564031262112486,
+    4.228462327969656,
+    4.847146736289274,
+    10.26187078182206,
+    10.26187078182206,
+    27.477324871330506
+   ],
+   "note": "ORDER_003B s(p,Z) formula; max mu should be 27.383889"
+  }
+ }
+}
