@@ -20,6 +20,7 @@ _STUDY = _HERE.parent
 _REPO = _STUDY.parent.parent
 sys.path.insert(0, str(_HERE))
 sys.path.insert(0, str(_STUDY / "scripts"))
+sys.path.insert(0, str(_STUDY))
 sys.path.insert(0, str(_REPO))
 
 from t020_acsv_full import (  # noqa: E402
@@ -39,8 +40,8 @@ from braid_pascal_engine import compute_diagonal_numeric_sectors  # noqa: E402
 
 import sympy as sp
 
-PUB = _STUDY / "publication"
-SAL = _STUDY / "salidas"
+PUB = _STUDY / "publication" if (_STUDY / "publication").is_dir() else _STUDY
+SAL = _STUDY / "salidas" if (_STUDY / "salidas").is_dir() else _STUDY / "data"
 
 
 def _load_acsv():

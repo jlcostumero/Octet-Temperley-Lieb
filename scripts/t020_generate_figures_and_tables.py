@@ -30,10 +30,10 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-PUB = _STUDY / "publication"
+PUB = _STUDY / "publication" if (_STUDY / "publication").is_dir() else _STUDY
 FIG = PUB
 TAB = PUB / "tables"
-SAL = _STUDY / "salidas"
+SAL = _STUDY / "salidas" if (_STUDY / "salidas").is_dir() else _STUDY / "data"
 
 TAU2 = 3.3829757679062374
 T_PLUS = complex(-0.1914878839531187, 0.5088517788327380)
@@ -68,7 +68,8 @@ def fig1(acsv):
     tc = relay["tc_sym_minus_to_ns"]
 
     from braid_pascal_engine import compute_diagonal_numeric_sectors
-    from t020_acsv_full import (candidate_families_DA, envelope_mu, richardson_mu,
+    from t020_acsv_full import (candidate_families_DA, envelope_mu, envelope_mu_log,
+                                period2_mu_log, richardson_mu, richardson_mu_log,
                                 winning_family_DA)
 
     def fam_curve(ts, prefix):
@@ -82,13 +83,22 @@ def fig1(acsv):
 
     pos_ts = np.linspace(0.2, 5.0, 48)
     neg_ts = np.linspace(-5.0, -0.2, 48)
-    pos_sec = [compute_diagonal_numeric_sectors(16, complex(t), model="A") for t in pos_ts]
-    neg_sec = [compute_diagonal_numeric_sectors(16, complex(t), model="A") for t in neg_ts]
-    pos_mu = [richardson_mu(s["Q2"], 16) for s in pos_sec]
-    pos_mu1 = [richardson_mu(s["Q1"], 16) for s in pos_sec]
-    pos_env = [envelope_mu(s["Q2"], 16) for s in pos_sec]
-    neg_mu = [richardson_mu(s["Q2"], 16) for s in neg_sec]
-    neg_mu1 = [richardson_mu(s["Q1"], 16) for s in neg_sec]
+    M_SWEEP = 28
+    pos_sec = [compute_diagonal_numeric_sectors(M_SWEEP, complex(t), model="A") for t in pos_ts]
+    neg_sec = [compute_diagonal_numeric_sectors(M_SWEEP, complex(t), model="A") for t in neg_ts]
+    pos_mu = [
+        period2_mu_log(s["log_abs_Q2"], M_SWEEP, lo=20) if abs(t - tc) < 0.12
+        else richardson_mu_log(s["log_abs_Q2"], M_SWEEP)
+        for t, s in zip(pos_ts, pos_sec)
+    ]
+    pos_mu1 = [envelope_mu_log(s["log_abs_Q1"], M_SWEEP, lo=16) for s in pos_sec]
+    pos_env = [envelope_mu_log(s["log_abs_Q2"], M_SWEEP, lo=16) for s in pos_sec]
+    neg_mu = [
+        period2_mu_log(s["log_abs_Q2"], M_SWEEP, lo=20) if abs(t + 1.0) < 0.12
+        else richardson_mu_log(s["log_abs_Q2"], M_SWEEP)
+        for t, s in zip(neg_ts, neg_sec)
+    ]
+    neg_mu1 = [envelope_mu_log(s["log_abs_Q1"], M_SWEEP, lo=16) for s in neg_sec]
     pos_sp = fam_curve(pos_ts, "sym_plus")
     pos_sm = fam_curve(pos_ts, "sym_minus")
     pos_ns = fam_curve(pos_ts, "ns")

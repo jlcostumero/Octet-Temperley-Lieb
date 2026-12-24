@@ -17,6 +17,7 @@ _HERE = Path(__file__).resolve().parent
 _REPO = _HERE.parent.parent.parent
 sys.path.insert(0, str(_HERE))
 sys.path.insert(0, str(_HERE.parent / "scripts"))
+sys.path.insert(0, str(_HERE.parent))
 sys.path.insert(0, str(_REPO))
 
 from laurent_poly import A_INV, A_VAR, D_POLY, ONE, ZERO, LaurentPoly  # noqa: E402

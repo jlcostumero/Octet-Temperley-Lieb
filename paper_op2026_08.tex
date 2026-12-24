@@ -58,7 +58,7 @@
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
 \fancyhead[L]{\small \textit{Preprint Working Paper $\cdot$ Experimental Mathematics \& Analytic Combinatorics}}
-\fancyhead[R]{\small \textbf{OP-2026-08} $\cdot$ \today}
+\fancyhead[R]{\small \textbf{OP-2026-08} $\cdot$ December 24, 2026}
 \fancyfoot[L]{\small \textit{JL Costumero Burgos $\cdot$ Non-Commutative $B_3 / TL_3(d)$ Lifts on the 3D Octet Truss}}
 \fancyfoot[R]{\small Page \thepage}
 
@@ -77,7 +77,7 @@
 % --- METADATA HEADER ---
 \begin{flushleft}
 {\footnotesize \textbf{WORKING PAPER SERIES $\cdot$ OCTET-PASCAL RESEARCH CLUSTER} $\cdot$ \textbf{OP-2026-08}} \\
-{\footnotesize Date: \today{} $\cdot$ Preprint v1.0 $\cdot$ License: \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}}
+{\footnotesize Date: December 24, 2026 $\cdot$ Preprint v1.0 $\cdot$ License: \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}}
 \end{flushleft}
 \vspace{0.6em}
 \hrule height 1.2pt
@@ -88,7 +88,7 @@
 {\LARGE \textbf{Non-Commutative $B_3 / TL_3(d)$ Lifts, Diagonal Asymptotics, and Spectral Transitions on the 3D Octet Truss}}\\[0.7em]
 {\normalsize \textbf{José Luis Costumero Burgos}\footnote{Independent Researcher, Madrid, Spain. ORCID: \href{https://orcid.org/0009-0009-6913-6954}{0009-0009-6913-6954}. All exact arithmetic engines, verification tests, OEIS tables, and SHA-256 manifests are openly archived at \url{https://github.com/jlcostumero/Octet-Temperley-Lieb}.}}\\[0.3em]
 {\small \textit{Independent Mathematical Research $\cdot$ Madrid, Spain}}\\[0.3em]
-{\small \today}
+{\small December 24, 2026}
 \end{center}
 \vspace{0.8em}
 
@@ -123,7 +123,7 @@ A natural initial heuristic asks whether setting the octahedral void coupling to
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
 \item \textbf{Control ($\pi_1$) vs.\ genuine novelty ($\pi_2$).} For $d^2 \neq 1$, $TL_3(d)$ is semisimple and splits as $\mathbb{C} \oplus M_2(\mathbb{C})$ \cite{wenzl_1988,ridout_saint_aubin_2014}. In the one-dimensional quotient module $\pi_1$, the lifted recurrence collapses to a rescaling of \eqref{eq:scalar_rec} with effective parameter $\alpha_{\mathrm{eff}}(t) = d^2/t = (t+t^{-1})^2/t$ in $t = A^2$. At $d = +2$ ($A = \pm i \iff t = -1$), one obtains $\alpha_{\mathrm{eff}}(-1) = -4 \neq +4$; the locus $\alpha_{\mathrm{eff}}(t) = +4$ is instead $(t-1)(t^3-3t^2-t-1)=0$ (comprising $t=1$, the squared tribonacci constant $t = \tau^2 \approx 3.3830$, and a complex conjugate pair $t_\pm$). Moreover, layer sums $P_n(A)$ depend only on $e_1 + e_2$ and decouple into three standard 1D cubic recurrences. The genuine non-commutativity ($[M_1, M_2] \neq 0$) lives in the \emph{central diagonal} of the two-dimensional cell module $\pi_2$, $Q_m^{(2)}(t) = \operatorname{tr}(\pi_2(\mathbf{W}(m,m,m)))$.
 \item \textbf{Honest scope (no knot-invariant overselling).} Because the lattice sums weighted Markov traces over words of varying writhe without writhe normalization, $Q_m(t)$ is a weighted Kauffman bracket sum over $TL_3(d)$ lattice paths rather than a link invariant; accordingly, we speak strictly of \emph{spectral and ACSV transitions} rather than topological phase transitions.
-\item \textbf{Scalar vs.\ non-scalar octahedral coupling.} Comparing the central scalar void $\kappa_A = d^2\mathbf{1}$ (Model~A) against the purely ideal non-scalar void $\kappa_B = d(e_1+e_2)$ (Model~B) exposes a sharp structural contrast between these two models: Model~A collapses all generic ACSV critical points of $\pi_2$ onto three rescaled copies of the scalar cubic $1 - 3s + \alpha s^3 = 0$---yielding (conditional on ACSV minimality) a 2D dominance-relay phase map whose non-symmetric branch degenerates at the $TL_3$ non-semisimplicity locus $d = \pm 1$ and whose symmetric branches collide in a sharp cusp at $t = -1$ ($d = +2$, $\mu = 16$, $\Delta\mu'(-1) = 64$)---whereas Model~B breaks scalar reducibility altogether via an exact \emph{irreducible quintic} $P_5(t, Z) = 0$ whose contributing root dominates $\pi_2$ across $t > t_c^{(B)} \approx \ValModelBRelayTcBSymMinusToPFive$. Whether this contrast extends to general families $\kappa = a\mathbf{1} + b(e_1+e_2)$ is formulated as a working hypothesis in Section~\ref{sec:discussion}.
+\item \textbf{Scalar vs.\ non-scalar octahedral coupling.} Comparing the central scalar void $\kappa_A = d^2\mathbf{1}$ (Model~A) against the purely ideal non-scalar void $\kappa_B = d(e_1+e_2)$ (Model~B) exposes a sharp structural contrast between these two models: Model~A collapses all generic ACSV critical points of $\pi_2$ onto three rescaled copies of the scalar cubic $1 - 3s + \alpha s^3 = 0$---yielding (conditional on ACSV minimality) a 2D dominance-relay phase map whose non-symmetric branch degenerates at the $TL_3$ non-semisimplicity locus $d = \pm 1$ and whose symmetric branches collide in a sharp cusp at $t = -1$ ($d = +2$, $\mu = 16$, $\Delta\mu'(-1) = 64$)---whereas Model~B breaks scalar reducibility altogether via an exact \emph{irreducible quintic} $P_5(t, Z) = 0$ whose contributing root matches $\hat{\mu}_2^{(B)}$ across all tested benchmarks $t \in [0.5, 5.0]$ (and is conjectured in Conjecture~\ref{conj:modelB} to dominate $\pi_2$ for all $t > t_c^{(B)} \approx \ValModelBRelayTcBSymMinusToPFive$). Whether this contrast extends to general families $\kappa = a\mathbf{1} + b(e_1+e_2)$ is formulated as a working hypothesis in Section~\ref{sec:discussion}.
 \end{enumerate}
 
 Throughout this paper, every mathematical claim is classified explicitly as \textbf{\texttt{[THEOREM]}} (analytically proved and symbolically verified in \texttt{SymPy}), \textbf{\texttt{[COMPUTATIONAL]}} (verified in exact arbitrary-precision arithmetic or audited numerical precision to a stated horizon), or \textbf{\texttt{[CONJECTURE]}} (falsifiable empirical pattern).
@@ -304,19 +304,19 @@ Equation \eqref{eq:P5_quintic} retains two hallmarks of the scalar and Model~A g
 % ============================================================================
 \section{Computational Methodology and Verification}\label{sec:methods}
 
-All symbolic computations use exact arbitrary-precision integer arithmetic (\texttt{dict[int, int]} sparse Laurent polynomials in $\mathbb{Z}[A, A^{-1}]$, zero \texttt{float64} inside the symbolic engine). Numerical benchmarks of $Q_m^{(1)}(t), Q_m^{(2)}(t)$ are computed up to $m_{\max} = 46$ using the gauge-reduced 3D dynamic program in \texttt{complex128} over the clipped cube $0 \le i,j,k \le m_{\max}$ with safe per-layer rescaling (accumulating exact $\log|Q_m|$ to prevent overflow). To remove the $O(\ln m / m)$ bias of the $m^{-1}$ ACSV prefactor without conflating oscillatory and non-oscillatory regimes, we apply an explicit \emph{a priori} estimator selection rule (labeled in Table~\ref{tab:benchmarks}):
+All symbolic computations use exact arbitrary-precision integer arithmetic (\texttt{dict[int, int]} sparse Laurent polynomials in $\mathbb{Z}[A, A^{-1}]$, zero \texttt{float64} inside the symbolic engine). Numerical benchmarks of $Q_m^{(1)}(t), Q_m^{(2)}(t)$ are computed up to $m_{\max} = 46$ using the gauge-reduced 3D dynamic program in \texttt{complex128} over the clipped cube $0 \le i,j,k \le m_{\max}$ with safe per-layer rescaling (accumulating exact $\log|Q_m|$ to prevent overflow). To remove the $O(\ln m / m)$ bias of the $m^{-1}$ ACSV prefactor without conflating oscillatory and non-oscillatory regimes, we apply an explicit estimator selection rule (labeled in Table~\ref{tab:benchmarks}):
 \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
 \item \textbf{\texttt{Rich}} (first-order Richardson extrapolation $\hat{\mu}_{\mathrm{Rich}}(m) = m r_m - (m-1) r_{m-1}$ on $r_m = |Q_m/Q_{m-1}|$ at $m=46$): used when the winning branch is isolated ($|\mu_a-\mu_b|/\max(\mu_a,\mu_b) \ge 0.05$) and ratios converge smoothly without complex beating.
-\item \textbf{\texttt{p2}} (period-2 Richardson estimator on $r_m^{(2)} = \sqrt{|Q_m/Q_{m-2}|}$ over step-2 pairs at $m=46,45$): used when two competing branches lie within $5\%$ in modulus (near-relay beating, as at $t = 0.5$ near $t_c = 0.5047$ and at the exact branch collision $t = -1$), where standard step-1 Richardson suffers from alternating-ratio artifacts.
+\item \textbf{\texttt{p2}} (period-2 log-linear extrapolation: fitting $\log r_m^{(2)} \approx \log\mu + c/m$ in $1/m$ over even $m \in \{40, 42, 44, 46\}$ with $r_m^{(2)} = \sqrt{|Q_m/Q_{m-2}|}$ and extrapolating to $1/m \to 0$): used when two competing branches lie within $5\%$ in modulus (near-relay beating, as at $t = 0.5$ near $t_c = 0.5047$ and at the exact branch collision $t = -1$), where standard step-1 Richardson suffers from alternating-ratio artifacts.
 \item \textbf{\texttt{env}} (log-linear upper-envelope regression $\log|Q_m| + \log m \approx m\log\mu + c$ over $m \in [24, 46]$): used at oscillatory complex points such as $t = i$ ($d=0$).
 \end{itemize}
 
 Quality assurance follows a strict four-layer protocol (\texttt{T-030}):
 \begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
-\item \textbf{Algebraic and ACSV test suite:} $31$ unit tests ($10$ exact $TL_3(d)/B_3$ invariants including all $125$ associativity triples, Yang--Baxter braid relation, Markov trace cyclicity, even parity $Q_m(-A)=Q_m(A)$, exact scalar reduction against \texttt{core/recurrence\_engine.py}, symbolic Lemmas~1--2, and $D_B$ factorization; $5$ \texttt{T-020} ACSV verification tests; plus $16$ shared cluster regression tests) pass at $100\%$.
+\item \textbf{Algebraic and ACSV test suite:} all $15/15$ study-specific unit tests in the public repository ($10$ exact $TL_3(d)/B_3$ invariants including all $125$ associativity triples, Yang--Baxter braid relation, Markov trace cyclicity, even parity $Q_m(-A)=Q_m(A)$, exact scalar reduction against \texttt{core/recurrence\_engine.py}, symbolic Lemmas~1--2, and $D_B$ factorization; plus $5$ ACSV verification tests) pass at $100\%$ (together with $16$ shared cluster regression tests in the development monorepo, $31/31$).
 \item \textbf{Independent zero-shared-code recalculation:} \texttt{audit/independent\_recheck.py} recomputes from scratch in pure \texttt{SymPy} ($25/25$ checks \texttt{all\_pass=True}) the exact integer sequences $Q_m^{(2,A)}(\pm 1), Q_m^{(2,B)}(\pm 1)$ ($m \le 4$), the $t=-1$ cusp ($\mu=16, \Delta\mu'=64$), and the exact $D_B$ quintic $P_5(t,Z)$ at $t=1, 2$.
 \item \textbf{Live bibliography and OEIS grounding:} All $9$ DOIs pass live CrossRef/DataCite verification; all $4$ exact integer diagonal sequences return \texttt{count = 0} in the OEIS.
-\item \textbf{Cryptographic manifest:} \texttt{publication/manifest.json} records verified SHA-256 hashes of all $54$ scripts, datasets, figures, and tables.
+\item \textbf{Cryptographic manifest:} \texttt{manifest.json} in the public repository records verified SHA-256 hashes of every archived script, dataset, figure, table, and manuscript file.
 \end{enumerate}
 
 % ============================================================================
@@ -356,7 +356,7 @@ Notice that Theorem~\ref{thm:modelA} identifies the candidate critical loci; pro
 \label{fig:modelA_2d}
 \end{figure}
 
-\subsection{Model~B: Dominance of the Irreducible Quintic $P_5(t,Z)$ \texttt{[COMPUTATIONAL]}}
+\subsection{Model~B: Irreducible Quintic Branch $P_5(t,Z)$ \texttt{[COMPUTATIONAL]}}
 
 In Model~B, the $\pi_1$ control grows as $27|t|$ (undeformed 3D Pascal). Inside $\pi_2$, however, Figure~\ref{fig:modelB} and Table~\ref{tab:benchmarks} ($m_{\max}=46$) show that the non-symmetric branch governed by the irreducible quintic $P_5(t,Z) = 0$ (Theorem~\ref{thm:modelB}) overtakes $\text{sym}_-$ at the candidate relay $t_c^{(B)} = \ValModelBRelayTcBSymMinusToPFive$ ($\mu = \ValModelBMuAtTcB$) and matches $\hat{\mu}_2^{(B)}(t)$ across the entire tested interval $t \in [0.5, 5.0]$:
 \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
@@ -376,7 +376,7 @@ In Model~B, the $\pi_1$ control grows as $27|t|$ (undeformed 3D Pascal). Inside 
 
 \begin{table}[htbp]
 \centering
-\caption{Benchmark comparison of extrapolated diagonal rates ($m_{\max}=46$) against ACSV predictions for Models~A and~B across representative points in $t = A^2$. Column \texttt{Est.} records the \emph{a priori} estimator (\texttt{Rich}, \texttt{p2}, or \texttt{env}). For Model~B, $\mathrm{rel}\,err_B$ compares $\hat{\mu}_2^{(B)}$ specifically against the non-symmetric quintic rate $\mu_{2,\mathrm{ns}}^{(B)}$ (large values for $t < t_c^{(B)}$ and $t < 0$ reflect regimes where symmetric branches $\text{sym}_\pm$ dominate Model~B instead of $P_5$).}
+\caption{Benchmark comparison of extrapolated diagonal rates ($m_{\max}=46$) against ACSV predictions for Models~A and~B across representative points in $t = A^2$. Column \texttt{Est.} records the estimator selected by the rule in Section~\ref{sec:methods} (\texttt{Rich}, \texttt{p2}, or \texttt{env}). For Model~B, $\mathrm{rel}\,err_B$ compares $\hat{\mu}_2^{(B)}$ specifically against the non-symmetric quintic rate $\mu_{2,\mathrm{ns}}^{(B)}$ (large values for $t < t_c^{(B)}$ and $t < 0$ reflect regimes where symmetric branches $\text{sym}_\pm$ dominate Model~B instead of $P_5$).}
 \label{tab:benchmarks}
 \input{tables/table_acsv_benchmarks.tex}
 \end{table}
@@ -406,7 +406,7 @@ For all real $t > t_c^{(B)} \approx \ValModelBRelayTcBSymMinusToPFive$, the uniq
 This study clarifies the exact algebraic mechanism governing our chosen non-commutative $TL_3(d)$ lifts of the deformed 3D Octet Truss recurrence. Separating the one-dimensional control $\pi_1$ from the non-commutative cell module $\pi_2$ and parametrizing the central diagonal by its exact parity variable $t = A^2$ exposes a sharp structural contrast between our scalar and non-scalar octahedral void couplings:
 \begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
 \item Under the central scalar coupling $\kappa_A = d^2\mathbf{1}$ (Model~A), non-commutativity on the tetrahedral edges alone cannot escape the scalar GRZ cubic $1 - 3s + \alpha s^3 = 0$: all three critical families reduce to rescaled copies of it, yet (conditional on ACSV minimality) their competition creates a genuinely new 2D dominance-relay phase diagram anchored at the $d = \pm 1$ non-semisimplicity poles and featuring an exact branch-crossing cusp at $t = -1$ ($d = +2$, $\mu = 16$, $\Delta\mu' = 64$).
-\item Under the purely ideal non-scalar coupling $\kappa_B = d(e_1+e_2)$ (Model~B), mixing the two link states directly across the octahedral void breaks scalar reducibility and produces the irreducible quintic $P_5(t,Z) = 0$, which tracks $\hat{\mu}_2^{(B)}$ to $< 0.7\%$ across $t \in [0.5, 5.0]$.
+\item Under the purely ideal non-scalar coupling $\kappa_B = d(e_1+e_2)$ (Model~B), mixing the two link states directly across the octahedral void breaks scalar reducibility and produces the irreducible quintic $P_5(t,Z) = 0$, which tracks $\hat{\mu}_2^{(B)}$ to $< 0.7\%$ at all tested benchmarks in $[0.5, 5.0]$.
 \end{enumerate}
 
 \noindent\textbf{Limitations and open problems.} (i) Proving strict ACSV minimality (via stratified Morse theory \cite{pemantle_wilson_2013,melczer_2021}) for both the 2D dominance-relay map of Model~A and the contributing root of $P_5(t,Z)$ across all $t > t_c^{(B)}$ remains open. (ii) Testing the working hypothesis that non-scalar void couplings generically break scalar reducibility across a continuous family $\kappa = a\mathbf{1} + b(e_1+e_2)$ (and higher-rank $TL_n(d)$, $n \ge 4$) is a direct algebraic next step. (iii) Deriving the exact minimal D-finite linear recurrence (and Picard--Fuchs operator) satisfied by $Q_m^{(2,A)}(t)$ and $Q_m^{(2,B)}(t)$ remains open.
@@ -418,7 +418,7 @@ All exact arithmetic scripts, verification test suites, datasets, SHA-256 manife
 
 \section*{Declarations}
 \noindent\textbf{Funding and Conflicts of Interest.} Independent self-funded research with no external funding or competing financial interests. This work is released as an open-access publication under CC-BY-4.0. \\
-\noindent\textbf{Verification and Tooling.} AI-assisted drafting and code-review workflows were audited via deterministic unit tests ($31/31$ PASS), independent zero-shared-code recalculation ($25/25$ PASS), live CrossRef/DataCite DOI checks ($9/9$), OEIS lookups ($4/4$ novel), and SHA-256 manifests; all key metrics and tables are injected algorithmically from the accompanying JSON SSOT.
+\noindent\textbf{Verification and Tooling.} AI-assisted drafting and code-review workflows were audited via deterministic unit tests ($15/15$ study-specific PASS; $31/31$ including shared cluster regression tests), independent zero-shared-code recalculation ($25/25$ PASS), live CrossRef/DataCite DOI checks ($9/9$), OEIS lookups ($4/4$), and SHA-256 manifests; all key metrics and tables are injected algorithmically from the accompanying JSON SSOT.
 
 \bibliographystyle{unsrt}
 \bibliography{references}

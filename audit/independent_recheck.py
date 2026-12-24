@@ -21,8 +21,8 @@ from pathlib import Path
 import sympy as sp
 
 STUDY = Path(__file__).resolve().parents[1]
-SAL = STUDY / "salidas"
-PUB = STUDY / "publication"
+SAL = STUDY / "salidas" if (STUDY / "salidas").is_dir() else STUDY / "data"
+PUB = STUDY / "publication" if (STUDY / "publication").is_dir() else STUDY
 
 # ------------------------------------------------------------------ pi2 from scratch
 def pi2_matrices(t):
