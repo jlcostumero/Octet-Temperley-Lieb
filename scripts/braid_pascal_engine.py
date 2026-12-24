@@ -210,10 +210,18 @@ def compute_diagonal_numeric_sectors(
 
     # 3D DP over the cube 0 <= i,j,k <= m_max, layer by layer n = i+j+k.
     # w1[i,j,k] scalar, W2[i,j,k] 2x2 matrix.
+    # Safe per-layer rescaling (ORDER_005): when the layer max-norm exceeds 1e50,
+    # divide the whole layer by that norm and accumulate log(scale) so that
+    # log|Q_m| stays exact for all 0 <= m <= m_max without complex128 overflow.
     w1 = np.zeros((m_max + 1, m_max + 1, m_max + 1), dtype=complex)
     W2 = np.zeros((m_max + 1, m_max + 1, m_max + 1, 2, 2), dtype=complex)
     w1[0, 0, 0] = complex(1, 0)
     W2[0, 0, 0] = np.eye(2, dtype=complex)
+
+    cum_log_scale = 0.0  # accumulated log of per-layer rescalings
+    # cumulative log-scale sampled at each diagonal m (n = 3m): rescales happen at
+    # arbitrary layer n, so we record the running cum_log_scale every 3 layers.
+    log_scale_at_m: List[float] = [0.0] * (m_max + 1)
 
     for n in range(1, 3 * m_max + 1):
         for i in range(min(n, m_max) + 1):
@@ -238,11 +246,31 @@ def compute_diagonal_numeric_sectors(
                 w1[i, j, k] = val1
                 W2[i, j, k] = val2
 
+        # per-layer rescale to avoid overflow at large m_max (e.g. 46).
+        # Rescale the WHOLE array by its max-norm whenever it exceeds 1e50. Every entry
+        # (including all diagonals) is divided by the same cumulative product, so
+        # log|Q_m| = m log|t| + log|rescaled diagonal| + cum_log_scale stays exact and
+        # smooth: the diagonal's reduction exactly cancels the accumulated log-scale.
+        norm_n = max(float(np.max(np.abs(w1))), float(np.max(np.abs(W2))))
+        if norm_n > 1e50:
+            w1 /= norm_n
+            W2 /= norm_n
+            cum_log_scale += math.log(norm_n)
+
+    # log|t^m| accumulated exactly
+    log_t_abs = float(np.log(abs(t)))
+
     Q1s: List[complex] = []
     Q2s: List[complex] = []
+    log_abs_Q1: List[float] = []
+    log_abs_Q2: List[float] = []
     for m in range(m_max + 1):
         Q1s.append((t ** m) * w1[m, m, m])
         Q2s.append((t ** m) * (W2[m, m, m, 0, 0] + W2[m, m, m, 1, 1]))
+        # exact log|Q_m| = m*log|t| + log|rescaled diagonal| + total cum_log_scale
+        log_abs_Q1.append(m * log_t_abs + float(np.log(abs(w1[m, m, m]))) + cum_log_scale)
+        log_abs_Q2.append(m * log_t_abs + float(np.log(abs(W2[m, m, m, 0, 0] + W2[m, m, m, 1, 1]))) + cum_log_scale)
 
     Qs = [d * (d * d - 2) * Q1s[m] + d * Q2s[m] for m in range(m_max + 1)]
-    return {"Q1": Q1s, "Q2": Q2s, "Q": Qs}
+    return {"Q1": Q1s, "Q2": Q2s, "Q": Qs,
+            "log_abs_Q1": log_abs_Q1, "log_abs_Q2": log_abs_Q2}

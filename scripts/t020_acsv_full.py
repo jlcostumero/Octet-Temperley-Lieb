@@ -65,6 +65,23 @@ def richardson_mu(seq: list, m_max: int) -> float:
     return m_max * r[-1] - (m_max - 1) * r[-2]
 
 
+def richardson_mu_log(log_abs_Q: list, m_max: int) -> float:
+    """Richardson orden 1 sobre r_m = exp(log|Q_m| - log|Q_{m-1}|) (ORDER_005, m_max=46)."""
+    r = [math.exp(log_abs_Q[m] - log_abs_Q[m - 1]) for m in range(1, m_max + 1)]
+    return m_max * r[-1] - (m_max - 1) * r[-2]
+
+
+def period2_mu_log(log_abs_Q: list, m_max: int = 46, lo: int = 40) -> float:
+    """Estimador de periodo 2: r2_m = exp((log|Q_m|-log|Q_{m-2}|)/2), Richardson sobre
+    pasos de 2 ajustando log r2_m vs 1/m en m in [lo, m_max] (par) y extrapolando a 1/m=0."""
+    ms = list(range(lo, m_max + 1, 2))
+    r2 = [math.exp((log_abs_Q[m] - log_abs_Q[m - 2]) / 2) for m in ms]
+    inv = [1.0 / m for m in ms]
+    lr2 = [math.log(x) for x in r2]
+    coef = np.polyfit(inv, lr2, 1)
+    return float(math.exp(coef[1]))
+
+
 def envelope_mu(seq: list, m_max: int, lo: int = 10) -> float:
     """Log-linear fit log|Q_m| ~ m log mu - log m + c over envelope m in [lo, m_max]."""
     ms = np.arange(lo, m_max + 1)
@@ -73,11 +90,30 @@ def envelope_mu(seq: list, m_max: int, lo: int = 10) -> float:
     return float(np.exp(coef[0]))
 
 
+def envelope_mu_log(log_abs_Q: list, m_max: int = 46, lo: int = 24) -> float:
+    """Envolvente log-lineal superior sobre m in [lo, m_max] (ORDER_005)."""
+    ms = np.arange(lo, m_max + 1)
+    logQ = np.array([log_abs_Q[m] for m in ms])
+    coef = np.polyfit(ms, logQ, 1)
+    return float(math.exp(coef[0]))
+
+
 def oscillation_measure(seq: list, m_max: int) -> float:
     """std of second differences of log ratios; > 0.03 flags complex oscillation."""
     r = [abs(seq[m]) / abs(seq[m - 1]) for m in range(1, m_max + 1)]
     logr = np.log(r)
     return float(np.std(np.diff(logr)))
+
+
+def oscillation_measure_log(log_abs_Q: list, m_max: int = 46) -> float:
+    """Medida de oscilación robusta (MAD de segundas diferencias de log r_m), ORDER_005.
+    Insensible a los saltos de reescalado; separa batidos de relevo (MAD grande) de
+    puntos no oscilatorios (MAD ~0)."""
+    r = [math.exp(log_abs_Q[m] - log_abs_Q[m - 1]) for m in range(1, m_max + 1)]
+    logr = np.log(r)
+    d = np.diff(logr)
+    med = np.median(d)
+    return float(np.median(np.abs(d - med)))
 
 
 # ------------------------------------------------------------------ D_A families
@@ -349,18 +385,23 @@ BENCH_T = [
 ]
 
 
-def benchmark_point(t_val: complex, m_max: int = 22) -> dict:
+def benchmark_point(t_val: complex, m_max: int = 46) -> dict:
     secA = compute_diagonal_numeric_sectors(m_max, t_val, model="A")
     secB = compute_diagonal_numeric_sectors(m_max, t_val, model="B")
+    laA = secA["log_abs_Q2"]
+    laB = secB["log_abs_Q2"]
     mu1_A = richardson_mu(secA["Q1"], m_max)
-    mu2_A = richardson_mu(secA["Q2"], m_max)
+    mu2_A = richardson_mu_log(laA, m_max)
     mu1_B = richardson_mu(secB["Q1"], m_max)
-    mu2_B = richardson_mu(secB["Q2"], m_max)
-    oscA = oscillation_measure(secA["Q2"], m_max)
-    oscB = oscillation_measure(secB["Q2"], m_max)
+    mu2_B = richardson_mu_log(laB, m_max)
+    oscA = oscillation_measure_log(laA, m_max)
+    oscB = oscillation_measure_log(laB, m_max)
     # envelope estimators for oscillatory regimes
-    mu2_A_env = envelope_mu(secA["Q2"], m_max)
-    mu2_B_env = envelope_mu(secB["Q2"], m_max)
+    mu2_A_env = envelope_mu_log(laA, m_max)
+    mu2_B_env = envelope_mu_log(laB, m_max)
+    # period-2 estimator (relay beats)
+    mu2_A_p2 = period2_mu_log(laA, m_max)
+    mu2_B_p2 = period2_mu_log(laB, m_max)
 
     famA = candidate_families_DA(t_val)
     winA, winA_mu, _ = winning_family_DA(t_val)
@@ -397,12 +438,40 @@ def benchmark_point(t_val: complex, m_max: int = 22) -> dict:
         mus = [f["mu"] for n, f in famA.items() if n.startswith(prefix) and math.isfinite(f["mu"])]
         return max(mus) if mus else float("nan")
 
+    # --- ORDER_005: criterio explícito a priori de estimador (Rich / p2 / env) ---
+    is_complex = abs(t_val.imag) > 1e-12
+    # batido cercano a relevo: dos familias candidatas con |mu_a-mu_b|/max < 0.05
+    fam_mus = sorted([f["mu"] for f in famA.values()
+                      if math.isfinite(f["mu"]) and abs(f["numerator"]) > 1e-10], reverse=True)
+    relay_beat = len(fam_mus) >= 2 and (abs(fam_mus[0] - fam_mus[1]) / max(fam_mus[0], fam_mus[1]) < 0.05)
+
+    def pick_estimator(osc, mu_rich, mu_p2, mu_env):
+        if is_complex:
+            if osc < 0.02:
+                return "Rich", mu_rich
+            return "env", mu_env
+        if relay_beat:
+            return "p2", mu_p2
+        # real no-relay
+        if osc > 0.15:
+            return ("p2", mu_p2) if mu_p2 > 0 else ("env", mu_env)
+        return "Rich", mu_rich
+
+    estA_name, mu2_A_sel = pick_estimator(oscA, mu2_A, mu2_A_p2, mu2_A_env)
+    estB_name, mu2_B_sel = pick_estimator(oscB, mu2_B, mu2_B_p2, mu2_B_env)
+    rel_err_A = abs(winA_mu - mu2_A_sel) / mu2_A_sel if winA and mu2_A_sel else float("nan")
+    rel_err_B_ns = abs(mu2_B_ns - mu2_B_sel) / mu2_B_sel if mu2_B_sel else float("nan")
+
     t_store = float(t_val.real) if abs(t_val.imag) < 1e-12 else str(t_val)
     return {
         "t": t_store,
-        "mu1_A_rich": mu1_A, "mu2_A_rich": mu2_A, "mu2_A_env": mu2_A_env,
-        "mu1_B_rich": mu1_B, "mu2_B_rich": mu2_B, "mu2_B_env": mu2_B_env,
+        "m_max": m_max,
+        "mu1_A_rich": mu1_A, "mu2_A_rich": mu2_A, "mu2_A_env": mu2_A_env, "mu2_A_p2": mu2_A_p2,
+        "mu1_B_rich": mu1_B, "mu2_B_rich": mu2_B, "mu2_B_env": mu2_B_env, "mu2_B_p2": mu2_B_p2,
+        "estimator_A": estA_name, "estimator_B": estB_name,
+        "mu2_A_selected": mu2_A_sel, "mu2_B_selected": mu2_B_sel,
         "osc_A": oscA, "osc_B": oscB,
+        "relay_beat_A": relay_beat,
         "mu2_A_sym_plus": fam_max(famA, "sym_plus"),
         "mu2_A_sym_minus": fam_max(famA, "sym_minus"),
         "mu2_A_ns": fam_max(famA, "ns"),
@@ -578,11 +647,11 @@ def main() -> None:
     print("=== T-020 ACSV full computation ===")
     results = {}
 
-    # 1. benchmark points (m_max=22)
-    print("[1/6] benchmark points m_max=22 ...")
+    # 1. benchmark points (m_max=46)
+    print("[1/6] benchmark points m_max=46 ...")
     bench = {}
     for name, tv in BENCH_T:
-        bench[name] = benchmark_point(complex(tv), 22)
+        bench[name] = benchmark_point(complex(tv), 46)
     results["benchmarks"] = bench
 
     # 2. D_B non-symmetric quintic (general t + t=1,2,-1)

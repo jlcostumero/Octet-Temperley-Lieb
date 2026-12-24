@@ -347,9 +347,9 @@ def table_acsv_benchmarks(acsv):
     bench = acsv["benchmarks"]
     lines = [
         "% Auto-generated from salidas/t020_acsv_results.json — DO NOT EDIT",
-        r"\begin{tabular}{lrrrrrr}",
+        r"\begin{tabular}{lrrrrrrr}",
         r"\toprule",
-        r"$t$ & $\hat{\mu}_2^{(A)}$ & winner & $\mathrm{rel}\,err_A$ & $\hat{\mu}_2^{(B)}$ & $\mu_{2,\mathrm{ns}}^{(B)}$ & $\mathrm{rel}\,err_B$ \\",
+        r"$t$ & $\hat{\mu}_2^{(A)}$ & Est. & winner & $\mathrm{rel}\,err_A$ & $\hat{\mu}_2^{(B)}$ & $\mu_{2,\mathrm{ns}}^{(B)}$ & $\mathrm{rel}\,err_B$ \\",
         r"\midrule",
     ]
     for name in ["0.2", "0.5", "1.0", "2.0", "tau2", "5.0", "-5.0", "-2.0", "-1.0", "-0.5", "i", "exp_ipi4", "exp_i3pi4", "t_plus", "t_minus"]:
@@ -357,9 +357,10 @@ def table_acsv_benchmarks(acsv):
         tv = b["t"]
         tv_str = _fmt_t(name, tv)
         win = (b["winning_family_A"] or "-").replace("_", r"\_")
+        est = b.get("estimator_A", "Rich")
         lines.append(
-            f"{tv_str} & {_fmt_num(b['mu2_A_rich'])} & {win} & {_fmt_num(b['rel_err_A'])} & "
-            f"{_fmt_num(b['mu2_B_rich'])} & {_fmt_num(b['mu2_B_ns_exact'])} & {_fmt_num(b['rel_err_B_ns'])} \\\\"
+            f"{tv_str} & {_fmt_num(b['mu2_A_selected'])} & {est} & {win} & {_fmt_num(b['rel_err_A'])} & "
+            f"{_fmt_num(b['mu2_B_selected'])} & {_fmt_num(b['mu2_B_ns_exact'])} & {_fmt_num(b['rel_err_B_ns'])} \\\\"
         )
     lines += [r"\bottomrule", r"\end{tabular}", ""]
     (TAB / "table_acsv_benchmarks.tex").write_text("\n".join(lines), encoding="utf-8")

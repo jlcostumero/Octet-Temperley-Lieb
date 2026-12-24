@@ -1,8 +1,8 @@
 {
   "manifest_version": "1.0-op2026-08",
   "study": "OP-2026-08_temperley_lieb",
-  "generated_at_utc": "2026-12-24T18:33:54Z",
-  "git_head_at_generation": "e0815fbe5d6436aeef515777b35722a26b9f63f0",
+  "generated_at_utc": "2026-12-24T18:51:33Z",
+  "git_head_at_generation": "51e9f06dc61d33994cd9402d0720dbe15fbbffc6",
   "python": "3.12.3",
   "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
   "packages": {
@@ -11,7 +11,7 @@
     "matplotlib": "3.11.2",
     "scipy": "1.18.1"
   },
-  "total_files_hashed": 66,
+  "total_files_hashed": 68,
   "files": {
     "STUDY.md": {
       "sha256": "4bc0f354e53799a127a0ae86104b3d51d05256c485154bbe2cf7981ab7b14438",
@@ -106,8 +106,8 @@
       "size_bytes": 193014
     },
     "publication/metrics_macros.tex": {
-      "sha256": "3576098056d6366288efe3d0de766c04f422bd056cbfea504a9a4983b9067f8a",
-      "size_bytes": 22052
+      "sha256": "fc5a325fe2b9070a6c7a28f8ed89d7ea1bc3ac382ffee5706996cfda781db79f",
+      "size_bytes": 28435
     },
     "publication/paper.blg": {
       "sha256": "07cdfdc800cb4bf3604092dc17d68f2d963954e5b9048449cbdb41d0c18258a3",
@@ -118,12 +118,12 @@
       "size_bytes": 27409
     },
     "publication/paper_op2026_08.pdf": {
-      "sha256": "d4847f49ea1c38c0301ac8fd354217d927a1d6980b5b810698380e6133554a0c",
-      "size_bytes": 492910
+      "sha256": "39571b8a623489dfab9f24aaee96b6ae8e763bf26af195f0c6a485951993fd9f",
+      "size_bytes": 499666
     },
     "publication/paper_op2026_08.tex": {
-      "sha256": "b9c7e418af1a446dd1b04c367c2f65f92d70c0f69c832e1acb8273d69b40cab5",
-      "size_bytes": 42981
+      "sha256": "24f9714a7918fb28d87751716dd7229681d85d4af5b4433e8650b2adfb090c4b",
+      "size_bytes": 45539
     },
     "publication/paper_template.tex": {
       "sha256": "ef4e4e7fbf3eb2adf57e70c775b60ab1a07d605e1d1722bcabff11b760866fa4",
@@ -134,16 +134,16 @@
       "size_bytes": 2492
     },
     "publication/release_clean.zip": {
-      "sha256": "02b0725253b9d039d807ac414f33ecbfe8fdcee08b85e72fbd8b6f345c44a527",
-      "size_bytes": 1374859
+      "sha256": "843633fb14563babb5e616ea5da9f4ad7b9dc5b47e6dec139457174eb47f9e3a",
+      "size_bytes": 1374913
     },
     "publication/summary_metrics.json": {
-      "sha256": "6de5a009a05522544487192a2a7c92dc91dd14ff6eff16c0cee0deb49ab19220",
-      "size_bytes": 13084
+      "sha256": "9fe2709ce60e30521b0a4b691199a089a7f52afe6b40abf9f559189c51f3127e",
+      "size_bytes": 16439
     },
     "publication/tables/table_acsv_benchmarks.tex": {
-      "sha256": "1654e05abc7d712ecbbadec6804c1ff315fc6e2ce2c699cf87d6df3a07e24478",
-      "size_bytes": 1258
+      "sha256": "693bd7f52f2b54099a319e601475bd69832e492085f76393194cae5de67e9c8d",
+      "size_bytes": 1358
     },
     "publication/tables/table_exact_sequences.tex": {
       "sha256": "e777a42738c4533a83574f88a98d0cfd219dcd1b7cc6ddd88224edab33d058ff",
@@ -158,11 +158,11 @@
       "size_bytes": 699851
     },
     "salidas/t020_acsv_results.json": {
-      "sha256": "46acfec97c04803240374fa027094d1066577df08e26a4c81f5d129db890a0ea",
-      "size_bytes": 185544
+      "sha256": "6f1b57e28ee6b50a9ef994447851fb0d49087134cf09a034262d3eaab0fe6b03",
+      "size_bytes": 189286
     },
     "salidas/t020_exact_polynomials.json": {
-      "sha256": "5f9561578e6e292307c00b5fc2a59d69d356feccc8a844bafb2ab432192b60d8",
+      "sha256": "b147d87d0d415a9148e39537acd27393ff3585798218b608c6989e09a46888ed",
       "size_bytes": 6706
     },
     "salidas/t030_independent_recheck.json": {
@@ -170,8 +170,8 @@
       "size_bytes": 2475
     },
     "scripts/braid_pascal_engine.py": {
-      "sha256": "5e82b916889f79c640da304090fae3d14d41a70a1c58b3776d49e1dac9e98ba8",
-      "size_bytes": 9163
+      "sha256": "3415c309216a3fedbdd1f90042689f9219fb41512ae89bd521bd3ecf1eb738d7",
+      "size_bytes": 10794
     },
     "scripts/laurent_poly.py": {
       "sha256": "c4a4c3ab2c6b79dc2ce17ab70ea678b386f5534a6817fca30a491fe5477a6a92",
@@ -186,12 +186,12 @@
       "size_bytes": 1113
     },
     "scripts/t020_acsv_full.py": {
-      "sha256": "701119caf58438445c092c991dc1b8e09822b0e449dd0b2d22ba7331746aa219",
-      "size_bytes": 26957
+      "sha256": "bacb16cdf452b9bc24631573943a57e235f82416a8af466e0544b37721212772",
+      "size_bytes": 30107
     },
     "scripts/t020_generate_figures_and_tables.py": {
-      "sha256": "491adb2fe108a9f3c8fdecbb3b61832defece83ad5026cc0ee4faf90f353facd",
-      "size_bytes": 19400
+      "sha256": "53afdd3e3181e926728643266b3048734d130f1d2cab4c2bdc2d619c4ff19fd3",
+      "size_bytes": 19467
     },
     "scripts/tl3_algebra.py": {
       "sha256": "e4d4d4e19a3606565e7a9a3cf8d5521be9f1127c03fe56b2960d64c66dc2e20c",
@@ -221,6 +221,10 @@
       "sha256": "c1ad4167d7c933f8f485150b3617b572b6bdd4c54a099830f3da370700f41adc",
       "size_bytes": 7510
     },
+    "tareas/ORDER_005_referee_revision_m46.md": {
+      "sha256": "fe505a7af4ea87838b628c08a9229c371edd60e56ba196126475520c67acbdd1",
+      "size_bytes": 6316
+    },
     "tareas/REPORT_001B_fix_pilot_and_refs.md": {
       "sha256": "f85fa5f1d89f43c4b79d339bfc326ac3586805c3a9b2b8aba261bd87a7b2082a",
       "size_bytes": 2429
@@ -244,6 +248,10 @@
     "tareas/REPORT_004_t199_pdf_and_release.md": {
       "sha256": "5cbfa36e28654cc581c6f54b8833cb56d85abfc83b92f4a8c1679c5abaa70c28",
       "size_bytes": 3057
+    },
+    "tareas/REPORT_005_referee_m46.md": {
+      "sha256": "44aea9b813a6d9bebad722760d362eab63135f00bc07aaec6e82a1c0d270a836",
+      "size_bytes": 2654
     },
     "tareas/T-000.md": {
       "sha256": "309511c23c5eea1fe70d62863aded7f976833309155b2b864ef7de9f869e4be3",
